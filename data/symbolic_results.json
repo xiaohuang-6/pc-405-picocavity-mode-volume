@@ -1,0 +1,191 @@
+{
+  "primary_source_checks": {
+    "baumberg_eq4_on_axis_exact_vs_pub": [
+      2,
+      0
+    ],
+    "chao_2209_asym_sign_exact_no_inverse": true,
+    "khurgin_plane_gamma_LD_from_eq7": "3*alpha_dec*vF/8",
+    "khurgin_plane_published_factor_ratio": 2,
+    "khurgin_sphere_gamma_LD": "3*vF/(4*a)"
+  },
+  "problem": "PC-000405",
+  "theorem_1": {
+    "closed_form_J": "3*(3*gam*(y**2 + 2*y + 2) + 2*y**2 + 6*y + 6)/(2*y**2)",
+    "el_boundary_identity_verified": true,
+    "el_pde_verified": true,
+    "limit_s_to_0_plus": "4*pi*(a^3 + 3*l_TF*(a^2 + a*l_TF))",
+    "limit_s_to_0_plus_matches_5835_eta0": true,
+    "naive_s_eq_0_UE_only": "4*pi*a**3",
+    "phi_independent_of_S0": true,
+    "singular_boundary_layer_gap": "12*pi*l_TF*(a^2 + a*l_TF)",
+    "solid_sphere_cutoffs_over_lTF_einf1": {
+      "l=1": "sqrt(30)/2",
+      "l=2": "sqrt(210)/3",
+      "l=3": "3*sqrt(21)/2",
+      "l=4": "6*sqrt(55)/5"
+    },
+    "theorem": "Theorem 1a/1b: Fixed-wp HDM variational lower bound and void cutoff",
+    "void_multipole_dispersion": {
+      "l=1": {
+        "D_l_log_deriv": "-(x**2 + 2*x + 2)/(x + 1)",
+        "a_crit_over_lTF_einf1": "sqrt(6)",
+        "a_crit_over_lTF_general": "sqrt(2)*sqrt(einf)*sqrt(2*einf + 1)",
+        "classical_eps_m": "-1/2",
+        "resonant_eps_m": "-einf*x**2/(2*(einf*x**2 + 2*einf*x + 2*einf + x + 1))",
+        "small_x_coeff_c_l_einf1": "1/6"
+      },
+      "l=2": {
+        "D_l_log_deriv": "-(x**3 + 4*x**2 + 9*x + 9)/(x**2 + 3*x + 3)",
+        "a_crit_over_lTF_einf1": "3*sqrt(10)/2",
+        "a_crit_over_lTF_general": "3*sqrt(2)*sqrt(einf)*sqrt(3*einf + 2)/2",
+        "classical_eps_m": "-2/3",
+        "resonant_eps_m": "-2*einf*x**2*(x + 1)/(3*(einf*x**3 + 4*einf*x**2 + 9*einf*x + 9*einf + 2*x**2 + 6*x + 6))",
+        "small_x_coeff_c_l_einf1": "2/45"
+      },
+      "l=3": {
+        "D_l_log_deriv": "-(x**4 + 7*x**3 + 27*x**2 + 60*x + 60)/(x**3 + 6*x**2 + 15*x + 15)",
+        "a_crit_over_lTF_einf1": "2*sqrt(105)/3",
+        "a_crit_over_lTF_general": "2*sqrt(15)*sqrt(einf)*sqrt(4*einf + 3)/3",
+        "classical_eps_m": "-3/4",
+        "resonant_eps_m": "-3*einf*x**2*(x**2 + 3*x + 3)/(4*(einf*x**4 + 7*einf*x**3 + 27*einf*x**2 + 60*einf*x + 60*einf + 3*x**3 + 18*x**2 + 45*x + 45))",
+        "small_x_coeff_c_l_einf1": "3/140"
+      },
+      "l=4": {
+        "D_l_log_deriv": "-(x**5 + 11*x**4 + 65*x**3 + 240*x**2 + 525*x + 525)/(x**4 + 10*x**3 + 45*x**2 + 105*x + 105)",
+        "a_crit_over_lTF_einf1": "3*sqrt(35)/2",
+        "a_crit_over_lTF_general": "sqrt(35)*sqrt(einf)*sqrt(5*einf + 4)/2",
+        "classical_eps_m": "-4/5",
+        "resonant_eps_m": "-4*einf*x**2*(x**3 + 6*x**2 + 15*x + 15)/(5*(einf*x**5 + 11*einf*x**4 + 65*einf*x**3 + 240*einf*x**2 + 525*einf*x + 525*einf + 4*x**4 + 40*x**3 + 180*x**2 + 420*x + 420))",
+        "small_x_coeff_c_l_einf1": "4/315"
+      }
+    }
+  },
+  "theorem_2": {
+    "mie_nonretarded_alpha_l_checks": {
+      "l=1": "EXACT_MATCH",
+      "l=2": "EXACT_MATCH",
+      "l=3": "EXACT_MATCH"
+    },
+    "mim_g_eff_formula": "g_eff = g - 2*d_perp",
+    "mim_landau_im_over_re_q": "-2*dpi/(2*dpr - g_r)",
+    "mim_q_leading": "2*epsd/(epsm*(2*dp - g))",
+    "passivity_au_example_dr_minus_half": "1/314",
+    "passivity_im_d_perp_lower_bound": "dr*ed_r*ei/(ed_r*er - ei**2 - er**2)",
+    "planar_spp_N_s_2105_over_N_v_2105_order_qdp": "wp**2*x_s*(2*w**2 - wp**2)/(2*(w**4 - 2*w**2*wp**2 + wp**4))",
+    "planar_spp_N_s_2105_times_q": "2*wp**2*x_s*(2*w**2 - wp**2)/((w - wp)**2*(w + wp)**2)",
+    "planar_spp_N_s_exact_times_q": "-2*x_s*(3*x_s - 1)/(x_s + 1)**2",
+    "planar_spp_N_s_over_N_v_at_order_qdp": "x_s/2",
+    "planar_spp_N_tot_2105_minus_residue": "2*x_s*(2*w**2 + wp**2*x_s - wp**2)*(2*w**2*x_s - wp**2*x_s + wp**2)/((w - wp)**2*(w + wp)**2*(x_s + 1)**2)",
+    "planar_spp_N_tot_2105_times_q": "2*(2*w**4*x_s**2 + 2*w**4 + 2*w**2*wp**2*x_s**3 + 2*w**2*wp**2*x_s - 4*w**2*wp**2 - wp**4*x_s**3 - wp**4*x_s + 2*wp**4)/((w - wp)**2*(w + wp)**2*(x_s + 1)**2)",
+    "planar_spp_N_tot_from_residue_times_q": "-4*(x_s - 1)/(x_s + 1)",
+    "planar_spp_N_v_2105_times_q": "4*(x_s**2 + 1)/(x_s + 1)**2",
+    "planar_spp_N_v_es_times_q": "2*(x_s**2 - x_s + 2)/(x_s + 1)**2",
+    "r_tm_nonretarded_verified": true,
+    "sphere_l1_epsm_linear": "-2 - 6*dp/R",
+    "spp_dispersion_verified": true,
+    "theorem": "Theorem 2a/2b: Feibelman d-parameter dispersion, MIM gap saturation, Mie limit, passivity, and QSR norm",
+    "void_l1_epsm_linear": "(-a_v - 3*dp)/(2*a_v)"
+  },
+  "theorem_3": {
+    "I_avg_halfspace": "pi/(3*d**3)",
+    "I_spherical_void": "8*pi/(3*d**3)",
+    "I_x_halfspace": "pi/(4*d**3)",
+    "I_z_halfspace": "pi/(2*d**3)",
+    "drude_void_exact_saturation": true,
+    "drude_void_fom_over_Q": "3/2",
+    "drude_void_passivity_V_min": "4*pi*d**3",
+    "lorentzian_self_convolution": "1/2",
+    "shim_pref_avg_halfspace": "1/(8*d**3*k**3)",
+    "shim_pref_z_halfspace": "3/(16*d**3*k**3)",
+    "shim_pref_z_mim_gap": "3/(8*d**3*k**3)",
+    "shim_pref_z_spherical_void": "1/(d**3*k**3)",
+    "single_mode_area": "1/(2*V)",
+    "sum_rule_V_min_halfspace": "16*pi*d**3",
+    "sum_rule_V_min_mim_gap": "8*pi*d**3",
+    "sum_rule_V_min_spherical_void": "4*pi*d**3",
+    "theorem": "Theorem 3: Electromagnetic passivity, sum-rule, and bandwidth-averaged V_eff bounds"
+  },
+  "theorem_4": {
+    "baumberg_V_tilde_hemisphere": "pi*a**3/3",
+    "baumberg_cross_term_zero": true,
+    "multipole_table": [
+      {
+        "V_E_out_over_pi_a3": "2/3",
+        "V_R4_hemi_over_pi_a3": "1/15",
+        "V_R4_sphere_over_pi_a3": "2/15",
+        "V_eff_hemi_over_pi_a3": "1/2",
+        "V_eff_sphere_over_pi_a3": "1",
+        "l": 1,
+        "ratio_V_E_out_over_V_R4": "5",
+        "ratio_V_eff_over_V_R4": "15/2",
+        "ratio_V_eff_over_V_R4_float": 7.5,
+        "virial_check_exact": true
+      },
+      {
+        "V_E_out_over_pi_a3": "4/15",
+        "V_R4_hemi_over_pi_a3": "94/4095",
+        "V_R4_sphere_over_pi_a3": "188/4095",
+        "V_eff_hemi_over_pi_a3": "2/9",
+        "V_eff_sphere_over_pi_a3": "4/9",
+        "l": 2,
+        "ratio_V_E_out_over_V_R4": "273/47",
+        "ratio_V_eff_over_V_R4": "455/47",
+        "ratio_V_eff_over_V_R4_float": 9.680851063829786,
+        "virial_check_exact": true
+      },
+      {
+        "V_E_out_over_pi_a3": "1/7",
+        "V_R4_hemi_over_pi_a3": "33/3094",
+        "V_R4_sphere_over_pi_a3": "33/1547",
+        "V_eff_hemi_over_pi_a3": "1/8",
+        "V_eff_sphere_over_pi_a3": "1/4",
+        "l": 3,
+        "ratio_V_E_out_over_V_R4": "221/33",
+        "ratio_V_eff_over_V_R4": "1547/132",
+        "ratio_V_eff_over_V_R4_float": 11.719696969696969,
+        "virial_check_exact": true
+      },
+      {
+        "V_E_out_over_pi_a3": "4/45",
+        "V_R4_hemi_over_pi_a3": "498/85085",
+        "V_R4_sphere_over_pi_a3": "996/85085",
+        "V_eff_hemi_over_pi_a3": "2/25",
+        "V_eff_sphere_over_pi_a3": "4/25",
+        "l": 4,
+        "ratio_V_E_out_over_V_R4": "17017/2241",
+        "ratio_V_eff_over_V_R4": "17017/1245",
+        "ratio_V_eff_over_V_R4_float": 13.668273092369478,
+        "virial_check_exact": true
+      },
+      {
+        "V_E_out_over_pi_a3": "2/33",
+        "V_R4_hemi_over_pi_a3": "37127/10392525",
+        "V_R4_sphere_over_pi_a3": "74254/10392525",
+        "V_eff_hemi_over_pi_a3": "1/18",
+        "V_eff_sphere_over_pi_a3": "1/9",
+        "l": 5,
+        "ratio_V_E_out_over_V_R4": "314925/37127",
+        "ratio_V_eff_over_V_R4": "1154725/74254",
+        "ratio_V_eff_over_V_R4_float": 15.551014086783203,
+        "virial_check_exact": true
+      },
+      {
+        "V_E_out_over_pi_a3": "4/91",
+        "V_R4_hemi_over_pi_a3": "1150902/490128275",
+        "V_R4_sphere_over_pi_a3": "2301804/490128275",
+        "V_eff_hemi_over_pi_a3": "2/49",
+        "V_eff_sphere_over_pi_a3": "4/49",
+        "l": 6,
+        "ratio_V_E_out_over_V_R4": "5386025/575451",
+        "ratio_V_eff_over_V_R4": "70018325/4028157",
+        "ratio_V_eff_over_V_R4_float": 17.382223433694367,
+        "virial_check_exact": true
+      }
+    ],
+    "reverse_bound_impossible_ratio": "(v + M) / v -> inf as M/v -> inf",
+    "theorem": "Theorem 4: Resonant mode volume vs fourth-power Raman localization volume",
+    "universal_inequality": "V_Raman^(4) <= V_{E,out} <= V_eff"
+  },
+  "tool": "sympy 1.14.0"
+}

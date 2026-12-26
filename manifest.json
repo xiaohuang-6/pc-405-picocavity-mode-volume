@@ -1,0 +1,25 @@
+{
+  "file_count": 18,
+  "files": {
+    "LICENSE": "c181c475e11c7a69947f4ea92332020fb894ab5ca6bcc40de8533d3f9dba42f5",
+    "LICENSE-PROSE": "459cad2273f29fa5cb6f45ba93e9e6822920be0b783f72ab83a4ec522229f6ea",
+    "README.md": "e186f0a56bc44705da10570194ac181d34d71bdd244290647ffb994ed0748f60",
+    "check_output.txt": "2c51e856ffa611e83c706e8965a6559e78df808f307583671f414158a35ab2c1",
+    "data/arb_results.json": "fc6729389236f399354995261f8fcc8f43661ce46564c20449c62f0f2fa55d74",
+    "data/errata_ledger.json": "0fb483a2faa720499e2c3a7ec5d8bcd46f4481255dbdff43ccfc0f06a75c78ac",
+    "data/solver_results.json": "e618c881cd411d71055c4b30040ba546149ff1ecc2e6d7a1cf6f0f18f533b4c1",
+    "data/symbolic_results.json": "ea6573bedb45cf23e9ddd377ce90c420eb1785af744eadda271e3bd136342724",
+    "log.md": "fdc76f33886e6a49bd6a9d57f2da2e19299b306ea95c799dc2c20bbc7d976e37",
+    "proof.md": "37632769e2c24aaa3fb7dd8fb329539205c796b8895941f5ba2bae8729cb121c",
+    "src/arb_certify.py": "b253cf2f83294ff96903333f9b84fd240013debac6e8f4bcbc3808d53be5ef83",
+    "src/hdm_sphere_solver.cpp": "16e8b36b3ca978c66e6aa648e1d80acb7b3da96e7e5592e30c42bbcc32a5cc86",
+    "src/make_manifest.py": "93876dadeabe31a0dadffb90cf243f709bb152ecd983237227ac446279623535",
+    "src/symbolic_proofs.py": "5eaa79dcb038d9cf0ae0e656464ed547d47bf657eb8fa45cb922bc6902775947",
+    "src/tamper_test.py": "ed939cb959f6366962cef495643dda60e5ff21973753fc4b780d847506c1d060",
+    "src/validate_errata.py": "24d5b020542533fbb742d9ad05172a2c39405a3228893c52048f9ca915e11784",
+    "trace/events.jsonl": "32f38816533d91125c10d955b7bbc052aee98dd335909ad1573151ac3d4eb57a",
+    "verify.sh": "e90a5c68bad3458e905b2c22aa3597695334f47049f0a7983a8496b81d8b360d"
+  },
+  "problem": "PC-000405",
+  "repo": "xiaohuang-6/pc-405-picocavity-mode-volume"
+}

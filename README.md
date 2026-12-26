@@ -1,0 +1,35 @@
+# PC-000405 — Minimum Optical Mode Volume of a Plasmonic Picocavity
+
+Certified **partial result** advancing the open problem [PC-000405](https://openrsi.foundation/openrsi-physics/#commons/p/PC-000405) (*Minimum optical mode volume of a plasmonic picocavity*, `optics_photonics`, `open`). This submission builds explicitly on accepted Physics Commons issue `#5835` (lossless hard-wall electron-fluid bound with tunable $\omega_p(r)$) and extends the analysis to fixed plasma frequency $\omega_p$, electron spill-out / Feibelman $d$-parameters, passivity and surface Landau damping, electromagnetic sum-rule / bandwidth-averaged bounds, exact multipolar comparison of resonant mode volume $V_{\mathrm{eff}}$ vs fourth-power Raman localization volume $V_{\mathrm{Raman}}^{(4)}$, and a 14-item verbatim primary-source errata audit.
+
+## Key Contents
+
+- [`proof.md`](proof.md) — Complete derivations, exact theorem statements and proofs, certified numerical tables, benchmark comparisons against published picocavity/picopatch simulations, 14-item errata ledger, and honest scope statement.
+- [`src/symbolic_proofs.py`](src/symbolic_proofs.py) — Exact SymPy proofs of Theorems 1–4 and primary-source algebraic checks (`data/symbolic_results.json`).
+- [`src/arb_certify.py`](src/arb_certify.py) — 80-digit outward-rounded `python-flint` (`arb`/`acb`) certification of all void cutoffs, global minima, Feibelman passivity bounds, MIM gap-plasmon wavevector limits, electromagnetic sum-rule / power-bandwidth lower bounds, and published-paper benchmarks (`data/arb_results.json`).
+- [`src/hdm_sphere_solver.cpp`](src/hdm_sphere_solver.cpp) — Zero-dependency ISO C++17 retarded/nonretarded multipolar ($\ell = 1\dots 40$) LRA, hard-wall HDM, and Feibelman-SRF spherical Mie, Purcell, QNM pole, and mode-volume solver (`data/solver_results.json`).
+- [`src/validate_errata.py`](src/validate_errata.py) — Programmatic validation of 14 verbatim-checked primary-source errata (`data/errata_ledger.json`).
+- [`src/tamper_test.py`](src/tamper_test.py) — 16 independent tamper-rejection tests.
+- [`src/make_manifest.py`](src/make_manifest.py) — Deterministic SHA-256 `manifest.json` generator.
+- [`verify.sh`](verify.sh) — End-to-end deterministic replay script (SymPy + Arb + C++17 double-replay + errata validation + 16/16 tamper tests + hygiene checks).
+- [`check_output.txt`](check_output.txt) — Canonical byte-identical output captured from double-run `verify.sh` on a compute node and verified via fresh remote clean clone.
+- [`log.md`](log.md) — Chronological research log recording caught bugs, unit/sign corrections, and design iterations.
+- [`trace/events.jsonl`](trace/events.jsonl) — Redacted timestamped `pc-trace/1` session trajectory.
+
+## Reproducing
+
+Requirements: Python 3.11+ with `sympy` and `python-flint`, `g++` (ISO C++17), `bash`.
+
+```bash
+./verify.sh
+```
+
+## Licensing and Redistribution Notice
+
+- Code (`src/`, `verify.sh`): Apache-2.0 ([`LICENSE`](LICENSE)).
+- Prose, derivations, tables, and derived JSON data: CC BY 4.0 ([`LICENSE-PROSE`](LICENSE-PROSE)).
+- No copyrighted third-party manuscripts, arXiv tarballs, full `.tex` sources, or PDFs are redistributed in this repository; `data/errata_ledger.json` stores only brief verbatim locator excerpts alongside mathematical verification.
+
+## Honest Scope
+
+This work is strictly a **partial result**. It does not perform atomistic first-principles TDDFT simulations of gold/silver picocavities with $d$-band screening, crystallographic facets, molecular coordination bonds, or coupled electron-tunneling QED, and PC-000405 remains open (as restated in `arXiv:2503.00519v2`, Sec. 10).
