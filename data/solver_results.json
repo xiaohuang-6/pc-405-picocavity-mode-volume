@@ -84,17 +84,18 @@
     {"h_nm": 2, "model": "Feibelman-SRF", "Na_R5_3p2eV_FP_tot": 66245.0285515, "Na_R5_3p2eV_eta_rad": 0.00108203989029, "Au_R2_4p5eV_FP_tot": 2276.93618992, "Au_R2_4p5eV_eta_rad": 0.00161366827092}
   ],
   "picocavity_atom_sphere_l1": [
-    {"R_nm": 0.15, "model": "LRA", "bound_lsp": true, "w_re_eV": 4.93622072035, "gamma_eV": 0.07, "Q": 70.5174388621, "V_eff_tip_nm3": 0.0106023421803, "V_eff_h0p2_nm3": 1.71104932122},
-    {"R_nm": 0.15, "model": "HW-HDM", "bound_lsp": false, "w_re_eV": null, "gamma_eV": null, "Q": null, "V_eff_tip_nm3": null, "V_eff_h0p2_nm3": null},
-    {"R_nm": 0.15, "model": "Feibelman-SRF", "bound_lsp": true, "w_re_eV": 7.25172735572, "gamma_eV": 2.31015592467, "Q": 3.1390640252, "V_eff_tip_nm3": 0.0592841639223, "V_eff_h0p2_nm3": 9.56752071509},
-    {"R_nm": 0.3, "model": "LRA", "bound_lsp": true, "w_re_eV": 4.93622072035, "gamma_eV": 0.07, "Q": 70.5174388621, "V_eff_tip_nm3": 0.0848187374424, "V_eff_h0p2_nm3": 1.81795990746},
-    {"R_nm": 0.3, "model": "HW-HDM", "bound_lsp": true, "w_re_eV": 7.40016276219, "gamma_eV": 0.07, "Q": 105.716610888, "V_eff_tip_nm3": 0.215341768187, "V_eff_h0p2_nm3": 4.61552143748},
-    {"R_nm": 0.3, "model": "Feibelman-SRF", "bound_lsp": true, "w_re_eV": 6.18712297675, "gamma_eV": 1.38280726608, "Q": 4.47432055683, "V_eff_tip_nm3": 0.190963723739, "V_eff_h0p2_nm3": 4.09301534076},
-    {"R_nm": 0.5, "model": "LRA", "bound_lsp": true, "w_re_eV": 4.93622072035, "gamma_eV": 0.07, "Q": 70.5174388621, "V_eff_tip_nm3": 0.392679340011, "V_eff_h0p2_nm3": 2.95669322707},
-    {"R_nm": 0.5, "model": "HW-HDM", "bound_lsp": true, "w_re_eV": 6.19815031118, "gamma_eV": 0.07, "Q": 88.5450044454, "V_eff_tip_nm3": 0.678614642765, "V_eff_h0p2_nm3": 5.10965338283},
-    {"R_nm": 0.5, "model": "Feibelman-SRF", "bound_lsp": true, "w_re_eV": 5.71298620224, "gamma_eV": 0.923056497509, "Q": 6.18920533863, "V_eff_tip_nm3": 0.639924232372, "V_eff_h0p2_nm3": 4.81833254492},
-    {"R_nm": 1, "model": "LRA", "bound_lsp": true, "w_re_eV": 4.93622072035, "gamma_eV": 0.07, "Q": 70.5174388621, "V_eff_tip_nm3": 3.14143472009, "V_eff_h0p2_nm3": 9.38027381123},
-    {"R_nm": 1, "model": "HW-HDM", "bound_lsp": true, "w_re_eV": 5.49479540139, "gamma_eV": 0.07, "Q": 78.4970771627, "V_eff_tip_nm3": 4.09436754945, "V_eff_h0p2_nm3": 12.2257159928},
-    {"R_nm": 1, "model": "Feibelman-SRF", "bound_lsp": true, "w_re_eV": 5.33511316155, "gamma_eV": 0.526738203335, "Q": 10.1285859423, "V_eff_tip_nm3": 4.01852485818, "V_eff_h0p2_nm3": 11.9992509301}
-  ]
+    {"R_nm": 0.15, "model": "LRA", "bound_lsp": true, "w_re_eV": 4.93622072035, "gamma_eV": 0.07, "Q": 70.5174388621, "V_eff_tip_nm3": 0.0106023421803, "V_eff_h0p05_nm3": 0.0595709102476, "V_eff_h0p2_nm3": 1.71104932122},
+    {"R_nm": 0.15, "model": "HW-HDM", "bound_lsp": false, "w_re_eV": null, "gamma_eV": null, "Q": null, "V_eff_tip_nm3": null, "V_eff_h0p05_nm3": null, "V_eff_h0p2_nm3": null},
+    {"R_nm": 0.15, "model": "Feibelman-SRF", "bound_lsp": true, "w_re_eV": 7.25172735572, "gamma_eV": 2.31015592467, "Q": 3.1390640252, "V_eff_tip_nm3": 0.0592841639223, "V_eff_h0p05_nm3": 0.333097305111, "V_eff_h0p2_nm3": 9.56752071509},
+    {"R_nm": 0.3, "model": "LRA", "bound_lsp": true, "w_re_eV": 4.93622072035, "gamma_eV": 0.07, "Q": 70.5174388621, "V_eff_tip_nm3": 0.0848187374424, "V_eff_h0p05_nm3": 0.213881165153, "V_eff_h0p2_nm3": 1.81795990746},
+    {"R_nm": 0.3, "model": "HW-HDM", "bound_lsp": true, "w_re_eV": 7.40016276219, "gamma_eV": 0.07, "Q": 105.716610888, "V_eff_tip_nm3": 0.215341768187, "V_eff_h0p05_nm3": 0.543011481598, "V_eff_h0p2_nm3": 4.61552143748},
+    {"R_nm": 0.3, "model": "Feibelman-SRF", "bound_lsp": true, "w_re_eV": 6.18712297675, "gamma_eV": 1.38280726608, "Q": 4.47432055683, "V_eff_tip_nm3": 0.190963723739, "V_eff_h0p05_nm3": 0.481539161825, "V_eff_h0p2_nm3": 4.09301534076},
+    {"R_nm": 0.5, "model": "LRA", "bound_lsp": true, "w_re_eV": 4.93622072035, "gamma_eV": 0.07, "Q": 70.5174388621, "V_eff_tip_nm3": 0.392679340011, "V_eff_h0p05_nm3": 0.695655404269, "V_eff_h0p2_nm3": 2.95669322707},
+    {"R_nm": 0.5, "model": "HW-HDM", "bound_lsp": true, "w_re_eV": 6.19815031118, "gamma_eV": 0.07, "Q": 88.5450044454, "V_eff_tip_nm3": 0.678614642765, "V_eff_h0p05_nm3": 1.20220723515, "V_eff_h0p2_nm3": 5.10965338283},
+    {"R_nm": 0.5, "model": "Feibelman-SRF", "bound_lsp": true, "w_re_eV": 5.71298620224, "gamma_eV": 0.923056497509, "Q": 6.18920533863, "V_eff_tip_nm3": 0.639924232372, "V_eff_h0p05_nm3": 1.13366481302, "V_eff_h0p2_nm3": 4.81833254492},
+    {"R_nm": 1, "model": "LRA", "bound_lsp": true, "w_re_eV": 4.93622072035, "gamma_eV": 0.07, "Q": 70.5174388621, "V_eff_tip_nm3": 3.14143472009, "V_eff_h0p05_nm3": 4.2098229737, "V_eff_h0p2_nm3": 9.38027381123},
+    {"R_nm": 1, "model": "HW-HDM", "bound_lsp": true, "w_re_eV": 5.49479540139, "gamma_eV": 0.07, "Q": 78.4970771627, "V_eff_tip_nm3": 4.09436754945, "V_eff_h0p05_nm3": 5.48684410414, "V_eff_h0p2_nm3": 12.2257159928},
+    {"R_nm": 1, "model": "Feibelman-SRF", "bound_lsp": true, "w_re_eV": 5.33511316155, "gamma_eV": 0.526738203335, "Q": 10.1285859423, "V_eff_tip_nm3": 4.01852485818, "V_eff_h0p05_nm3": 5.3852076442, "V_eff_h0p2_nm3": 11.9992509301}
+  ],
+  "au_R0p30_hwdm_near_lossless_check": {"R_nm": 0.3, "gamma_eV": 0.001, "bound_lsp": true, "w_re_eV": 7.40024551328, "V_eff_tip_nm3": 0.215346584426, "V_eff_h0p05_nm3": 0.543023626353}
 }

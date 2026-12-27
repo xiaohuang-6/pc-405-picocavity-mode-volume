@@ -524,17 +524,18 @@ int main(int argc, char** argv) {
     }
     js << "\n  ],\n";
 
-    // Sweep 3: Single-atom-scale Au sphere (R=0.15 nm, 0.30 nm, 1.0 nm) comparing LRA vs HW-HDM vs Feibelman SRF
-    // for l=1 mode volume at tip (h=0) and emitter position (h=0.20 nm).
+    // Sweep 3: Single-atom-scale Au sphere (R=0.15, 0.30, 0.50, 1.00 nm) comparing LRA vs HW-HDM vs Feibelman SRF
+    // for l=1 mode volume at tip (h=0), h=0.05 nm, and emitter position (h=0.20 nm).
     js << "  \"picocavity_atom_sphere_l1\": [\n";
     first = true;
     for (double R : {0.15, 0.30, 0.50, 1.00}) {
         for (int mode = 0; mode <= 2; ++mode) {
             cd dp = (mode == 2) ? cd(-0.083, 0.05) : cd(0.0, 0.0);
-            cd wq; double Qv, Vt = 0.0, V2 = 0.0;
+            cd wq; double Qv, Vt = 0.0, V005 = 0.0, V2 = 0.0;
             bool ok_t = sphere_qnm_veff_nr(1, R, 0.0, wp_au, gam_au, 1.0, beta_au, mode, dp, 0.0, wq, Qv, Vt);
+            bool ok_005 = sphere_qnm_veff_nr(1, R, 0.05, wp_au, gam_au, 1.0, beta_au, mode, dp, 0.0, wq, Qv, V005);
             bool ok_2 = sphere_qnm_veff_nr(1, R, 0.20, wp_au, gam_au, 1.0, beta_au, mode, dp, 0.0, wq, Qv, V2);
-            bool ok_all = ok_t && ok_2;
+            bool ok_all = ok_t && ok_005 && ok_2;
             if (!first) js << ",\n";
             first = false;
             js << "    {\"R_nm\": " << R
@@ -544,10 +545,22 @@ int main(int argc, char** argv) {
                << ", \"gamma_eV\": " << json_num(-2.0 * wq.imag(), ok_all)
                << ", \"Q\": " << json_num(Qv, ok_all)
                << ", \"V_eff_tip_nm3\": " << json_num(Vt, ok_all)
+               << ", \"V_eff_h0p05_nm3\": " << json_num(V005, ok_all)
                << ", \"V_eff_h0p2_nm3\": " << json_num(V2, ok_all) << "}";
         }
     }
-    js << "\n  ]\n";
+    js << "\n  ],\n";
+    // Nearly lossless (gamma = 0.001 eV) Drude Au solid-sphere check at R=0.30 nm showing HW-HDM l=1
+    // achieves V_eff well below the centered l=1 spherical-void minimum over radius (0.95512 nm^3).
+    cd wq_ll; double Q_ll = 0.0, V_ll_0 = 0.0, V_ll_005 = 0.0;
+    bool ok_ll_0 = sphere_qnm_veff_nr(1, 0.30, 0.0, wp_au, 0.001, 1.0, beta_au, 1, 0.0, 0.0, wq_ll, Q_ll, V_ll_0);
+    bool ok_ll_005 = sphere_qnm_veff_nr(1, 0.30, 0.05, wp_au, 0.001, 1.0, beta_au, 1, 0.0, 0.0, wq_ll, Q_ll, V_ll_005);
+    bool ok_ll = ok_ll_0 && ok_ll_005;
+    js << "  \"au_R0p30_hwdm_near_lossless_check\": {"
+       << "\"R_nm\": 0.3, \"gamma_eV\": 0.001, \"bound_lsp\": " << (ok_ll ? "true" : "false")
+       << ", \"w_re_eV\": " << json_num(wq_ll.real(), ok_ll)
+       << ", \"V_eff_tip_nm3\": " << json_num(V_ll_0, ok_ll)
+       << ", \"V_eff_h0p05_nm3\": " << json_num(V_ll_005, ok_ll) << "}\n";
     js << "}\n";
 
     std::ofstream ofs(out_file, std::ios::binary);

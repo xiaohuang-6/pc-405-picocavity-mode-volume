@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""18 independent tamper-rejection tests for PC-000405 verification package.
+"""20 independent tamper-rejection tests for PC-000405 verification package.
 
 Copies the verified repository outputs into an isolated temp directory, mutates
 one invariant per test (hash, theorem proof value, Arb interval, C++ output,
@@ -55,6 +55,8 @@ def validate_repo(root: Path) -> tuple[bool, str]:
         return False, f"invalid data json: {exc}"
     if not sym["theorem_1"]["limit_s_to_0_plus_matches_5835_eta0"]:
         return False, "thm1 5835 check false"
+    if sym["theorem_1"].get("is_general_fixed_wp_hdm_floor") is not False:
+        return False, "thm1 overclaims general fixed-wp HDM floor"
     if sym["theorem_1"]["void_multipole_dispersion"]["l=1"]["a_crit_over_lTF_einf1"] != "sqrt(6)":
         return False, "thm1 a_crit wrong"
     if sym["theorem_3"]["sum_rule_V_min_spherical_void"] != "4*pi*d**3":
@@ -68,9 +70,11 @@ def validate_repo(root: Path) -> tuple[bool, str]:
     if sym["theorem_4"]["multipole_table"][0]["ratio_V_eff_over_V_R4"] != "15/2":
         return False, "thm4 l=1 ratio wrong"
 
-    # Check arb results invariants
-    rho_star = float(arb_d["void_minima"]["universal_einf1_rho_star"])
-    v_min_r = float(arb_d["void_minima"]["universal_einf1_V_eff_min_over_lTF3"])
+    # Check arb results invariants (centered l=1 spherical-void minimum over radius d=a; NOT general floor)
+    if arb_d["void_minima"].get("is_general_fixed_wp_hdm_floor") is not False:
+        return False, "arb overclaims general fixed-wp HDM floor"
+    rho_star = float(arb_d["void_minima"]["void_l1_einf1_rho_star"])
+    v_min_r = float(arb_d["void_minima"]["void_l1_einf1_V_eff_min_over_lTF3"])
     if not (3.0 < rho_star < 3.3):
         return False, "arb rho_star out of certified bounds"
     if not (1670.0 < v_min_r < 1685.0):
@@ -94,6 +98,10 @@ def validate_repo(root: Path) -> tuple[bool, str]:
         return False, "solver LRA exact check failed"
     if len(sol["qnm_sphere_sweep"]) != 48:
         return False, "solver sweep size wrong"
+    # Verify solver counterexample against generalizing the centered l=1 void minimum to solid spheres
+    au_03 = [r for r in sol.get("picocavity_atom_sphere_l1", []) if r["R_nm"] == 0.3 and r["model"] == "HW-HDM"]
+    if len(au_03) != 1 or not (au_03[0]["V_eff_tip_nm3"] < 0.955 and au_03[0]["V_eff_h0p05_nm3"] < 0.955):
+        return False, "solver Au R=0.30 nm HW-HDM counterexample check failed"
 
     # Check manual errata notes schema (must not claim programmatic source-quote verification)
     if (
@@ -107,6 +115,13 @@ def validate_repo(root: Path) -> tuple[bool, str]:
         return False, "errata carries fabricated source-verification flag"
     if len(err["major_errata"]) != 5:
         return False, "errata major count mismatch"
+
+    # Reject overclaiming prose in proof.md / README.md
+    overclaim_pat = re.compile(r"(strictly positive global|universal\s+global\s+minimum|universal\s+positive\s+global|global\s+void\s+bound)", re.I)
+    for doc_name in ("proof.md", "README.md"):
+        doc_path = root / doc_name
+        if doc_path.exists() and overclaim_pat.search(doc_path.read_text(encoding="utf-8")):
+            return False, f"overclaim phrase in {doc_name}"
 
     # Check zero local path leaks and zero pyc files
     leak_pat = re.compile(r"(/pscratch/|/global/homes/|/global/cfs/|xhuang6@|ghp_|github_pat_)")
@@ -158,8 +173,8 @@ def run_tamper_tests(repo_root: Path) -> None:
     tests.append(("T06_thm1_acrit_rehashed", mutate_and_rehash("data/symbolic_results.json", lambda o: o["theorem_1"]["void_multipole_dispersion"]["l=1"].update({"a_crit_over_lTF_einf1": "sqrt(5)"}))))
     tests.append(("T07_thm3_sumrule_rehashed", mutate_and_rehash("data/symbolic_results.json", lambda o: o["theorem_3"].update({"sum_rule_V_min_spherical_void": "2*pi*d**3"}))))
     tests.append(("T08_thm4_ratio_rehashed", mutate_and_rehash("data/symbolic_results.json", lambda o: o["theorem_4"]["multipole_table"][0].update({"ratio_V_eff_over_V_R4": "15"}))))
-    tests.append(("T09_arb_rhostar_rehashed", mutate_and_rehash("data/arb_results.json", lambda o: o["void_minima"].update({"universal_einf1_rho_star": "2.100"}))))
-    tests.append(("T10_arb_vmin_rehashed", mutate_and_rehash("data/arb_results.json", lambda o: o["void_minima"].update({"universal_einf1_V_eff_min_over_lTF3": "999.0"}))))
+    tests.append(("T09_arb_rhostar_rehashed", mutate_and_rehash("data/arb_results.json", lambda o: o["void_minima"].update({"void_l1_einf1_rho_star": "2.100"}))))
+    tests.append(("T10_arb_vmin_rehashed", mutate_and_rehash("data/arb_results.json", lambda o: o["void_minima"].update({"void_l1_einf1_V_eff_min_over_lTF3": "999.0"}))))
     tests.append(("T11_arb_passivity_rehashed", mutate_and_rehash("data/arb_results.json", lambda o: o["feibelman_passivity_and_mim"]["passivity_checks"][3].update({"passive": True}))))
     tests.append(("T12_arb_5835_rehashed", mutate_and_rehash("data/arb_results.json", lambda o: o["void_minima"].update({"check_5835_reported_0p25455": "0.12345"}))))
     tests.append(("T13_solver_relerr_rehashed", mutate_and_rehash("data/solver_results.json", lambda o: o.update({"drude_sphere_l1_rel_err": 0.5}))))
@@ -168,6 +183,15 @@ def run_tamper_tests(repo_root: Path) -> None:
     tests.append(("T16_path_leak_injected", lambda d: (d / "extra_leak.txt").write_text("/pscratch/sd/x/secret\n")))
     tests.append(("T17_thm3_mim_sumrule_rehashed", mutate_and_rehash("data/symbolic_results.json", lambda o: o["theorem_3"].update({"sum_rule_V_min_mim_gap": "8*pi*d**3"}))))
     tests.append(("T18_errata_fake_verified_rehashed", mutate_and_rehash("data/errata_ledger.json", lambda o: o["errata"][0].update({"verified": True}))))
+    tests.append(("T19_overclaim_global_floor_flag_rehashed", mutate_and_rehash("data/arb_results.json", lambda o: o["void_minima"].update({"is_general_fixed_wp_hdm_floor": True}))))
+    def _inject_overclaim_proof(d: Path) -> None:
+        fp = d / "proof.md"
+        fp.write_text(fp.read_text(encoding="utf-8") + "\nA strictly positive global minimum.\n", encoding="utf-8")
+        mp = d / "manifest.json"
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        m["files"]["proof.md"] = sha256_file(fp)
+        mp.write_text(json.dumps(m, indent=2) + "\n", encoding="utf-8")
+    tests.append(("T20_proof_global_overclaim_rehashed", _inject_overclaim_proof))
 
     rejected = 0
     for name, fn in tests:

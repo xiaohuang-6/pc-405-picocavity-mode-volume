@@ -183,7 +183,9 @@ def theorem_1_hdm_variational() -> dict:
         sphere_cutoffs[f"l={l}"] = str(rcrit)
 
     return {
-        "theorem": "Theorem 1a/1b: Fixed-wp HDM variational lower bound and void cutoff",
+        "theorem": "Theorem 1a/1b: Fixed-wp HDM variational lower bound, cutoffs, and centered l=1 spherical-void minimum over radius",
+        "theorem_1b_minimum_scope": "Minimum over radius a for the l=1 mode of a centered spherical void (emitter-metal distance d = a, eta = 0). NOT a floor over arbitrary geometries or emitter distances in the fixed-wp hard-wall HDM model.",
+        "is_general_fixed_wp_hdm_floor": False,
         "phi_independent_of_S0": True,
         "el_pde_verified": True,
         "el_boundary_identity_verified": True,

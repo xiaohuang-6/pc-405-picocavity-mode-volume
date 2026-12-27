@@ -24,7 +24,7 @@ and matches the modal Purcell factor $F_P(\omega_0) = \frac{3}{4\pi^2}(\lambda_0
 
 ---
 
-## 1. Theorem 1a/1b — Fixed-$\omega_p$ Hard-Wall HDM Variational Bound, Cutoff Radii, and Global Minimum
+## 1. Theorem 1a/1b — Fixed-$\omega_p$ Hard-Wall HDM Variational Bound, Cutoff Radii, and Centered $\ell=1$ Void Minimum over Radius
 
 ### Theorem 1a (Lagrangian Dual Lower Bound and Singular Boundary-Layer Jump)
 
@@ -50,7 +50,7 @@ matching `#5835` at $\eta=0$ with **$L = \ell_{\mathrm{TF}} = \beta/\omega_p$** 
 
 At the `#5835` published checkpoint ($a = 0.20\text{ nm}$, $\lambda = 0.060\text{ nm}$, $\eta = 0.030\text{ nm}$), 110-dps Arb evaluation gives $V_{\mathrm{eff}} = 0.2545515879012168256580228\text{ nm}^3$, matching the published `0.25455 nm³` identically.
 
-### Theorem 1b (Exact Fixed-$\omega_p$ Multipole Cutoff Radii and Global Mode-Volume Minimum)
+### Theorem 1b (Exact Fixed-$\omega_p$ Multipole Cutoff Radii and Centered $\ell=1$ Spherical-Void Minimum over Radius)
 
 Unlike the tunable-$\omega_p(r)$ fluid of `#5835` (where $\eta=0$ lets $V_{\mathrm{eff}}\to 0$ as $a\to 0$), a **homogeneous fixed-$\omega_p$** hard-wall HDM spherical void of radius $a$ (background permittivity $\varepsilon_\infty$) and solid sphere of radius $R$ both obey exact cutoff radii below which **no bound sub-$\omega_p/\sqrt{\varepsilon_\infty}$ localized surface plasmon exists**:
 
@@ -60,16 +60,18 @@ Unlike the tunable-$\omega_p(r)$ fluid of `#5835` (where $\eta=0$ lets $V_{\math
 - **Solid sphere** ($\ell=1\dots 4$, $\varepsilon_\infty=1$, $\varepsilon_d=1$, from $D_\ell^{(i)}(x)=x i_\ell'(x)/i_\ell(x)$):
   - Exact cutoff $\dfrac{R_{\mathrm{crit}}^{(\ell)}}{\ell_{\mathrm{TF}}} = \sqrt{\dfrac{\ell(2\ell+1)(2\ell+3)}{\ell+1}}$: $\sqrt{30}/2 \approx 2.73861$ ($\ell=1$), $\sqrt{210}/3 \approx 4.83046$ ($\ell=2$), $3\sqrt{21}/2 \approx 6.87386$ ($\ell=3$), $6\sqrt{55}/5 \approx 8.89944$ ($\ell=4$). This explains exactly why our C++17 QNM solver finds no bound sub-$\omega_p$ mode for Au $R=0.15\text{ nm}$ $\ell=1$ ($R/\ell_{\mathrm{TF}}=1.810 < 2.739$) or Na $R=0.50\text{ nm}$ $\ell=3,4$ ($R/\ell_{\mathrm{TF}}=5.398 < 6.874, 8.899$).
 
-**Virial identity and universal global minimum ($\varepsilon_\infty=1$, $\eta=0$):** For any lossless homogeneous HDM spherical void mode, $U_K - U_P = U_E$, so $V_{\mathrm{eff}} = U_K = U_E + U_P$ reduces to an **elementary rational function of $x$** (zero $\mathrm{Ei}(2x)$ integrals!), verified to $<10^{-48}U_K$ in 110-dps `python-flint` Arb. Because $V_{\mathrm{eff}}(a)\to\infty$ both as $a\to a_{\mathrm{crit}}^+$ (delocalization into the bulk plasma threshold) and as $a\to\infty$ ($4\pi a^3$ scaling), $V_{\mathrm{eff}}$ achieves a **strictly positive global minimum even at $\eta=0$**:
+**Virial identity and centered $\ell=1$ spherical-void minimum over radius ($\varepsilon_\infty=1$, $\eta=0$, emitter–metal distance $d=a$):** For any lossless homogeneous HDM spherical void mode, $U_K - U_P = U_E$, so $V_{\mathrm{eff}} = U_K = U_E + U_P$ reduces to an **elementary rational function of $x$** (zero $\mathrm{Ei}(2x)$ integrals!), verified to $<10^{-48}U_K$ in 110-dps `python-flint` Arb. Because $V_{\mathrm{eff}}(a)\to\infty$ both as $a\to a_{\mathrm{crit}}^+$ (delocalization into the bulk plasma threshold) and as $a\to\infty$ ($4\pi a^3$ scaling), this **specific centered $\ell=1$ spherical-void family** (with the emitter fixed at the void center so emitter–metal distance equals $a$; $\hbar\omega^*\approx 8.43637\text{ eV}$ for Drude Au) achieves a strictly positive minimum over radius $a$ even at $\eta=0$:
 
 $$
 \rho^* = \frac{a^*}{\ell_{\mathrm{TF}}} = 3.1364202788920529379858999425010551 \quad (\mathrm{rad} = 2.035\times 10^{-76}),
 $$
 $$
-\frac{V_{\mathrm{eff}}^{\min}}{\ell_{\mathrm{TF}}^3} = 1677.2065880762121011888405989235526 \quad (\mathrm{rad} = 8.238\times 10^{-70}).
+\frac{V_{\mathrm{eff}}^{\mathrm{void},\ell=1,\min}}{\ell_{\mathrm{TF}}^3} = 1677.2065880762121011888405989235526 \quad (\mathrm{rad} = 8.238\times 10^{-70}).
 $$
 
-| Material | $\hbar\omega_p$ (eV) | $\varepsilon_\infty$ | $\ell_{\mathrm{TF}}$ (nm) | $a_{\mathrm{crit}}^{(1)}$ (nm) | $a^*$ (nm) | $\hbar\omega^*$ (eV) | $V_{\mathrm{eff}}^{\min}$ (nm³) | `#5835` ($\eta=0$) at $a^*$ (nm³) | Ratio |
+> **Scope restriction (not a general fixed-$\omega_p$ HDM floor):** The table below minimizes $V_{\mathrm{eff}}$ **only over radius $a$ for the $\ell=1$ mode of a centered spherical void** (emitter–metal distance equal to $a$). It is **not** a lower bound over arbitrary geometries or emitter distances in the fixed-$\omega_p$ hard-wall HDM model: our own C++17 solver (`data/solver_results.json`, `picocavity_atom_sphere_l1`) gives $V_{\mathrm{eff}} = 0.21534\text{ nm}^3$ ($< 0.95512\text{ nm}^3$) for a Drude Au solid sphere of radius $R = 0.30\text{ nm}$ ($\ell=1$, $\hbar\omega = 7.400\text{ eV}$, $\gamma = 0.07\text{ eV}$) with the emitter at its surface ($h=0$), and $V_{\mathrm{eff}} = 0.54301\text{ nm}^3$ ($< 0.95512\text{ nm}^3$) for the same $\ell=1$ solid-sphere mode with the emitter $h = 0.05\text{ nm}$ outside ($r_0 = 0.35\text{ nm}$; near-lossless $\gamma = 0.001\text{ eV}$ values are also checked in `au_R0p30_hwdm_near_lossless_check`). No floor over arbitrary geometries and emitter distances is proved here.
+
+| Material | $\hbar\omega_p$ (eV) | $\varepsilon_\infty$ | $\ell_{\mathrm{TF}}$ (nm) | $a_{\mathrm{crit}}^{(1)}$ (nm) | $a^*$ (nm) | $\hbar\omega^*$ (eV) | $V_{\mathrm{eff}}^{\mathrm{void},\ell=1,\min}$ (nm³) | `#5835` ($\eta=0$) at $a^*$ (nm³) | Ratio |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Au (Drude) | 8.55 | 1.00 | 0.082888 | 0.20303 | 0.25997 | 8.43637 | **0.95512** | 0.49931 | 1.9129× |
 | Au (`2009.04321`) | 8.55 | 5.90 | 0.082888 | 1.01868 | 1.29258 | 3.50971 | **379.705** | 32.694 | 11.614× |
@@ -150,7 +152,7 @@ $$
 
 ## 4. Theorem 4 — Resonant Mode Volume $V_{\mathrm{eff}}$ vs Fourth-Power Raman Volume $V_{\mathrm{Raman}}^{(4)}$
 
-For any nonnegative normalized electric energy density with peak $|\mathbf{E}(\mathbf{r}_0)|=1$, $|\mathbf{E}|^4 \le |\mathbf{E}|^2$ pointwise yields the universal ordering
+For any nonnegative normalized electric energy density with peak $|\mathbf{E}(\mathbf{r}_0)|=1$, $|\mathbf{E}|^4 \le |\mathbf{E}|^2$ pointwise yields the ordering
 
 $$
 V_{\mathrm{Raman}}^{(4)} \le V_{E,\mathrm{out}} \le V_{\mathrm{eff}}.
@@ -179,7 +181,7 @@ Compiled cleanly with `g++ -O2 -std=c++17 -Wall -Wextra` (zero warnings, zero ex
 
 - **Exact LRA check** ($R=5\text{ nm}$ Na, $\ell=1$, $h=0$): `392.699072918 nm³` vs exact $\pi R^3 = 392.699081699\text{ nm}^3$ (`rel_err = 2.236e-08`).
 - **48-row QNM sweep** ($R \in \{0.5, 1, 2, 5\}\text{ nm}$, $\ell=1\dots 4$): **46/48** rows converge to genuine bound sub-$\omega_p$ LSP poles; the exact 2 unbound cases (`R=0.5 nm` Na HW-HDM $\ell=3,4$) satisfy $R/\ell_{\mathrm{TF}}=5.398 < R_{\mathrm{crit}}^{(\ell)}/\ell_{\mathrm{TF}} \in \{6.874, 8.899\}$ and are cleanly reported as `"bound_lsp": false` with strict JSON `null`. For `R=0.5 nm`, $\ell=4$ Feibelman-SRF converges cleanly with linearized seeding to $\hbar\omega = 2.5330\text{ eV}$, $\gamma = 3.7523\text{ eV}$, $Q = 0.6751$, $V_{\mathrm{eff,tip}} = 0.00768\text{ nm}^3$.
-- **12-row atom-scale Au sweep** ($R \in \{0.15, 0.30, 0.50, 1.00\}\text{ nm}$, $\ell=1$): `R=0.15 nm` HW-HDM is unbound (`R/l_TF = 1.810 < 2.739`, `"bound_lsp": false`, `null`), while Feibelman-SRF (`d=-0.083+0.05i nm`) yields $\hbar\omega=7.2517\text{ eV}$, $Q=3.139$, $V_{\mathrm{eff,tip}}=0.05928\text{ nm}^3$ ($5.6\times$ LRA `0.01060 nm³`).
+- **12-row atom-scale Au sweep** ($R \in \{0.15, 0.30, 0.50, 1.00\}\text{ nm}$, $\ell=1$): `R=0.15 nm` HW-HDM is unbound (`R/l_TF = 1.810 < 2.739`, `"bound_lsp": false`, `null`), while Feibelman-SRF (`d=-0.083+0.05i nm`) yields $\hbar\omega=7.2517\text{ eV}$, $Q=3.139$, $V_{\mathrm{eff,tip}}=0.05928\text{ nm}^3$ ($5.6\times$ LRA `0.01060 nm³`). At `R=0.30 nm`, HW-HDM gives $\hbar\omega = 7.4002\text{ eV}$, $V_{\mathrm{eff,tip}} = 0.21534\text{ nm}^3$ ($h=0$) and $V_{\mathrm{eff}}(h=0.05\text{ nm}) = 0.54301\text{ nm}^3$ (both strictly below the centered $\ell=1$ spherical-void minimum over radius `0.95512 nm³`, confirming Theorem 1b is **not** a general floor of the fixed-$\omega_p$ hard-wall model).
 - **21-row Purcell sweep** ($h=0.1\dots 2.0\text{ nm}$): at $h=0.1\text{ nm}$ on Na ($R=5\text{ nm}, 3.2\text{ eV}$), HW-HDM suppresses $F_P^{\mathrm{tot}}$ by $18\times$ (`3.55e6` vs `6.37e7`), whereas spill-out + Landau damping (Feibelman-SRF) boosts quenching to `1.77e9` ($\eta_{\mathrm{rad}} = 2.38\times 10^{-7}$).
 
 ---
@@ -192,7 +194,7 @@ Separate from the certified mode-volume bounds in Sections 1–5, [`errata_notes
 
 ## 7. Honest Scope and Remaining Open Problem
 
-This submission is strictly a **partial result**. We prove exact variational, cutoff, passivity, sum-rule, bandwidth-averaged, and $V_{\mathrm{eff}}$-vs-$V_{\mathrm{Raman}}^{(4)}$ theorems within macroscopic nonlocal electrodynamics (hard-wall HDM, Feibelman $d$-parameters, and local-conservation/passivity bounds), and benchmark them against published QNM/QHDM/picopatch values. Separate manual literature-reading notes on 14 primary-source errata appear in [`errata_notes.md`](errata_notes.md). We **do not** perform atomistic first-principles TDDFT simulations of gold/silver picocavities including $d$-band screening, crystallographic facets, molecular coordination bonds, or coupled electron-tunneling QED. Accordingly, PC-000405 remains open.
+This submission is strictly a **partial result**. We prove exact variational, cutoff, centered $\ell=1$ spherical-void (minimum over radius at $d=a$; no general floor over arbitrary geometries or emitter distances is proved in fixed-$\omega_p$ hard-wall HDM), passivity, sum-rule, bandwidth-averaged, and $V_{\mathrm{eff}}$-vs-$V_{\mathrm{Raman}}^{(4)}$ theorems within macroscopic nonlocal electrodynamics (hard-wall HDM, Feibelman $d$-parameters, and local-conservation/passivity bounds), and benchmark them against published QNM/QHDM/picopatch values. Separate manual literature-reading notes on 14 primary-source errata appear in [`errata_notes.md`](errata_notes.md). We **do not** perform atomistic first-principles TDDFT simulations of gold/silver picocavities including $d$-band screening, crystallographic facets, molecular coordination bonds, or coupled electron-tunneling QED. Accordingly, PC-000405 remains open.
 
 ---
 

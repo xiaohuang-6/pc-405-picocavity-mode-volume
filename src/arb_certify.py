@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""80-digit outward-rounded python-flint (arb/acb) certification for PC-000405.
+"""110-dps outward-rounded python-flint (arb/acb) certification for PC-000405.
 
-Certifies rigorous enclosing intervals (280 bits ~= 84 decimal digits) for:
+Certifies rigorous enclosing intervals (ctx.dps = 110) for:
   1. Fixed-wp hard-wall HDM spherical void cutoff radii a_crit^(l) (l=1..4) and
-     global minimum V_eff^{min} for Au, Ag, Na, Al (eps_inf = 1 and Au eps_inf = 5.90).
+     centered l=1 spherical-void minimum over radius (emitter-metal distance d = a)
+     for Au, Ag, Na, Al (eps_inf = 1 and Au eps_inf = 5.90). NOT a general floor over
+     arbitrary geometries or emitter distances in the fixed-wp hard-wall HDM model.
   2. Exact comparison of #5835 fluid bound (eta = 0, L = l_TF), our Theorem 1a/1b
      fixed-wp bound, and published QHDM/QNM/picopatch mode volumes (nanolett22,
      arXiv:2009.04321, arXiv:2605.22780).
@@ -252,10 +254,12 @@ def certify_void_minima() -> dict:
         cutoffs[f"l={lv}"] = arb_str(a_crit_ratio, 25)
 
     return {
-        "universal_einf1_rho_star": arb_str(rho_star, 35),
-        "universal_einf1_rho_star_rad": arb_rad_str(rho_star),
-        "universal_einf1_V_eff_min_over_lTF3": arb_str(V_star_ratio, 35),
-        "universal_einf1_V_eff_min_over_lTF3_rad": arb_rad_str(V_star_ratio),
+        "scope": "Minimum over radius a for the l=1 mode of a centered spherical void (emitter-metal distance d = a, eta = 0). NOT a floor over arbitrary geometries or emitter distances in the fixed-wp hard-wall HDM model (e.g., solver gives 0.21534 nm^3 at h=0 and 0.54301 nm^3 at h=0.05 nm for Drude Au solid sphere R=0.30 nm, below 0.95512 nm^3).",
+        "is_general_fixed_wp_hdm_floor": False,
+        "void_l1_einf1_rho_star": arb_str(rho_star, 35),
+        "void_l1_einf1_rho_star_rad": arb_rad_str(rho_star),
+        "void_l1_einf1_V_eff_min_over_lTF3": arb_str(V_star_ratio, 35),
+        "void_l1_einf1_V_eff_min_over_lTF3_rad": arb_rad_str(V_star_ratio),
         "check_5835_reported_0p25455": arb_str(v_5835_chk, 25),
         "void_cutoffs_over_lTF_einf1": cutoffs,
         "metals": metal_rows,
@@ -591,8 +595,8 @@ def main() -> None:
     out_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     vm = payload["void_minima"]
     print(f"ARB_CERTIFY=PASS dps={ctx.dps} out=data/arb_results.json")
-    print(f"  RHO_STAR={vm['universal_einf1_rho_star'][:20]} rad={vm['universal_einf1_rho_star_rad']}")
-    print(f"  V_MIN_OVER_LTF3={vm['universal_einf1_V_eff_min_over_lTF3'][:20]} rad={vm['universal_einf1_V_eff_min_over_lTF3_rad']}")
+    print(f"  VOID_L1_RHO_STAR={vm['void_l1_einf1_rho_star'][:20]} rad={vm['void_l1_einf1_rho_star_rad']}")
+    print(f"  VOID_L1_V_MIN_OVER_LTF3={vm['void_l1_einf1_V_eff_min_over_lTF3'][:20]} rad={vm['void_l1_einf1_V_eff_min_over_lTF3_rad']}")
     print(f"  CHECK_5835={vm['check_5835_reported_0p25455'][:18]}")
     mim_ok = sum(1 for r in payload["feibelman_passivity_and_mim"]["mim_gap_plasmon_2eV"] if r["newton_converged"])
     mim_tot = len(payload["feibelman_passivity_and_mim"]["mim_gap_plasmon_2eV"])

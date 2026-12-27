@@ -27,7 +27,7 @@ echo "CPP_REPLAY_BYTE_IDENTICAL=OK"
 # 4. Errata-notes schema check & 7 standalone math checks (no source-quote matching)
 python3 -B src/validate_errata.py
 
-# 5. Tamper tests (18/18) — run only when manifest.json exists
+# 5. Tamper tests (20/20) — run only when manifest.json exists
 if [[ -f manifest.json ]]; then
   python3 -B src/tamper_test.py
 fi

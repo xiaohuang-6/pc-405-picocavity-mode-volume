@@ -1511,6 +1511,7 @@
       }
     ],
     "check_5835_reported_0p25455": "0.2545515879012168256580228",
+    "is_general_fixed_wp_hdm_floor": false,
     "metals": [
       {
         "V_eff_min_over_lTF3": "1677.2065880762121012",
@@ -1593,15 +1594,16 @@
         "x_star": "0.50965030893971194218"
       }
     ],
-    "universal_einf1_V_eff_min_over_lTF3": "1677.2065880762121011888405989235526",
-    "universal_einf1_V_eff_min_over_lTF3_rad": "8.238e-70",
-    "universal_einf1_rho_star": "3.1364202788920529379858999425010551",
-    "universal_einf1_rho_star_rad": "2.035e-76",
+    "scope": "Minimum over radius a for the l=1 mode of a centered spherical void (emitter-metal distance d = a, eta = 0). NOT a floor over arbitrary geometries or emitter distances in the fixed-wp hard-wall HDM model (e.g., solver gives 0.21534 nm^3 at h=0 and 0.54301 nm^3 at h=0.05 nm for Drude Au solid sphere R=0.30 nm, below 0.95512 nm^3).",
     "void_cutoffs_over_lTF_einf1": {
       "l=1": "2.449489742783178098197284",
       "l=2": "4.743416490252568997998340",
       "l=3": "6.831300510639732255480692",
       "l=4": "8.874119674649424063850992"
-    }
+    },
+    "void_l1_einf1_V_eff_min_over_lTF3": "1677.2065880762121011888405989235526",
+    "void_l1_einf1_V_eff_min_over_lTF3_rad": "8.238e-70",
+    "void_l1_einf1_rho_star": "3.1364202788920529379858999425010551",
+    "void_l1_einf1_rho_star_rad": "2.035e-76"
   }
 }
