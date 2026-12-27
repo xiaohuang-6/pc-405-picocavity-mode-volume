@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""16 independent tamper-rejection tests for PC-000405 verification package.
+"""18 independent tamper-rejection tests for PC-000405 verification package.
 
 Copies the verified repository outputs into an isolated temp directory, mutates
 one invariant per test (hash, theorem proof value, Arb interval, C++ output,
@@ -59,6 +59,10 @@ def validate_repo(root: Path) -> tuple[bool, str]:
         return False, "thm1 a_crit wrong"
     if sym["theorem_3"]["sum_rule_V_min_spherical_void"] != "4*pi*d**3":
         return False, "thm3 sum rule wrong"
+    if sym["theorem_3"]["sum_rule_V_min_mim_gap"] != "8*pi*d**3/zeta(3)":
+        return False, "thm3 MIM sum rule wrong"
+    if sym["theorem_3"].get("sum_rule_mim_image_factor") != "zeta(3)":
+        return False, "thm3 MIM image factor wrong"
     if not sym["theorem_3"]["drude_void_exact_saturation"]:
         return False, "thm3 saturation false"
     if sym["theorem_4"]["multipole_table"][0]["ratio_V_eff_over_V_R4"] != "15/2":
@@ -91,9 +95,16 @@ def validate_repo(root: Path) -> tuple[bool, str]:
     if len(sol["qnm_sphere_sweep"]) != 48:
         return False, "solver sweep size wrong"
 
-    # Check errata ledger
-    if err["verified_count"] != 14 or err["total_errata"] != 14:
-        return False, "errata count mismatch"
+    # Check manual errata notes schema (must not claim programmatic source-quote verification)
+    if (
+        err.get("manual_reading_entries") != 14
+        or err.get("total_errata") != 14
+        or err.get("math_checked_count") != 7
+        or err.get("source_quotes_programmatically_verified") != 0
+    ):
+        return False, "errata schema counts mismatch"
+    if any(("verified" in e) or (e.get("source_text_checked_by_script") is not False) for e in err.get("errata", [])):
+        return False, "errata carries fabricated source-verification flag"
     if len(err["major_errata"]) != 5:
         return False, "errata major count mismatch"
 
@@ -152,9 +163,11 @@ def run_tamper_tests(repo_root: Path) -> None:
     tests.append(("T11_arb_passivity_rehashed", mutate_and_rehash("data/arb_results.json", lambda o: o["feibelman_passivity_and_mim"]["passivity_checks"][3].update({"passive": True}))))
     tests.append(("T12_arb_5835_rehashed", mutate_and_rehash("data/arb_results.json", lambda o: o["void_minima"].update({"check_5835_reported_0p25455": "0.12345"}))))
     tests.append(("T13_solver_relerr_rehashed", mutate_and_rehash("data/solver_results.json", lambda o: o.update({"drude_sphere_l1_rel_err": 0.5}))))
-    tests.append(("T14_errata_count_rehashed", mutate_and_rehash("data/errata_ledger.json", lambda o: o.update({"verified_count": 13}))))
+    tests.append(("T14_errata_count_rehashed", mutate_and_rehash("data/errata_ledger.json", lambda o: o.update({"manual_reading_entries": 13}))))
     tests.append(("T15_pyc_injected", lambda d: (d / "src" / "evil.pyc").write_bytes(b"pyc")))
     tests.append(("T16_path_leak_injected", lambda d: (d / "extra_leak.txt").write_text("/pscratch/sd/x/secret\n")))
+    tests.append(("T17_thm3_mim_sumrule_rehashed", mutate_and_rehash("data/symbolic_results.json", lambda o: o["theorem_3"].update({"sum_rule_V_min_mim_gap": "8*pi*d**3"}))))
+    tests.append(("T18_errata_fake_verified_rehashed", mutate_and_rehash("data/errata_ledger.json", lambda o: o["errata"][0].update({"verified": True}))))
 
     rejected = 0
     for name, fn in tests:

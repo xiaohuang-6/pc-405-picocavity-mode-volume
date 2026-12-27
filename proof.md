@@ -118,11 +118,13 @@ Using the Shim–Fan–Johnson–Miller near-field LDOS formalism (`arXiv:1805.0
 - Single $z$-dipole symmetric MIM gap: $C = 3/8$.
 - Single $z$-dipole spherical void enclosure: $C = 1$.
 
-Combining $F_P \le \frac{C}{(k_0 d)^3} f_{\mathrm{mat}}(\omega)$ with $f_{\mathrm{mat}} = |\varepsilon-1|^2/\Im\varepsilon$ yields single-frequency passivity bounds $V_{\mathrm{eff}} \ge \frac{6\pi}{C} d^3 \frac{Q}{f_{\mathrm{mat}}}$, while integrating the electrostatic LDOS sum rule against the single-mode area $\int_0^\infty \rho_m^E(\omega)\,d\omega = \frac{1}{2V_{\mathrm{eff}}}$ gives **$Q$-independent sum-rule lower bounds**:
+Combining $F_P \le \frac{C}{(k_0 d)^3} f_{\mathrm{mat}}(\omega)$ with $f_{\mathrm{mat}} = |\varepsilon-1|^2/\Im\varepsilon$ yields single-frequency passivity bounds $V_{\mathrm{eff}} \ge \frac{6\pi}{C} d^3 \frac{Q}{f_{\mathrm{mat}}}$, where the single-frequency MIM constant $C = 3/8$ is a volume integral over the two half-spaces and is strictly additive. By contrast, integrating the electrostatic LDOS sum rule against the single-mode area $\int_0^\infty \rho_m^E(\omega)\,d\omega = \frac{1}{2V_{\mathrm{eff}}}$ depends on the static response at $\omega=0$ (attained by PEC boundaries, $\varepsilon(0)\to-\infty$). For a $z$-dipole midway between two parallel PEC planes at $z=\pm d$ (gap $2d$), **multiple images** at $z_n = \pm 2nd$ ($n=1,2,\dots$) all carry $+p\hat{\mathbf{z}}$, giving total static response $E_z^{\mathrm{img}}(0) = \sum_{n=1}^{\infty} 2\cdot\frac{2p}{4\pi\varepsilon_0(2nd)^3} = \frac{\zeta(3)}{8\pi\varepsilon_0 d^3}p$ and $\alpha_z^{\mathrm{MIM}} = \frac{\zeta(3)}{16\pi d^3}$ (rather than adding only the $n=1$ half-space terms). This yields the **$Q$-independent sum-rule lower bounds**:
 
 $$
-V_{\mathrm{eff}} \ge \begin{cases} 16\pi d^3 & (\text{half-space, } z\text{-dipole}), \\ 8\pi d^3 & (\text{MIM gap, } z\text{-dipole}), \\ 4\pi d^3 & (\text{spherical void, } z\text{-dipole}). \end{cases}
+V_{\mathrm{eff}} \ge \begin{cases} 16\pi d^3 & (\text{half-space, } z\text{-dipole}), \\ \dfrac{8\pi d^3}{\zeta(3)} \approx 20.908\,d^3 & (\text{MIM gap, } z\text{-dipole, gap } 2d), \\ 4\pi d^3 & (\text{spherical void, } z\text{-dipole}). \end{cases}
 $$
+
+(Note that $4\pi d^3 < 8\pi d^3/\zeta(3) < 16\pi d^3$ because $1 < \zeta(3) \approx 1.20206 < 2$, and the single-frequency passivity constant $C = 3/8$ is unaffected.)
 
 **Exact saturation:** At the classical Drude void resonance $\varepsilon_m = -1/2$ ($\chi = -3/2$, $\Im\varepsilon = \frac{3}{2}\gamma/\omega_0$, $Q = \omega_0/\gamma$, $f_{\mathrm{mat}}/Q = 3/2$), the single-frequency passivity bound and the sum-rule bound **both equal $4\pi d^3$ identically**. An unconditional Lorentzian-windowed bandwidth bound at $\Delta\omega = \gamma = \omega_0/(2Q)$ uses the exact self-convolution $\int_{-\infty}^\infty \frac{\gamma/\pi}{(\omega-\omega_0)^2+\gamma^2}\frac{\gamma^2}{(\omega-\omega_0)^2+\gamma^2}\,d\omega = \frac{1}{2}$, removing single-mode positivity assumptions (`data/arb_results.json`, 49 rows across Au-DL, Ag, Na, Al with bulk + Landau damping).
 
@@ -136,11 +138,11 @@ $$
 | Li (`2009.04321`) $h_p=0.6\text{ nm}$ | 2.10 | 0.13 | half-space | 1.10 | 0.11043 | 0.11409 | 9.961× | 9.642× | yes |
 | Li (`2009.04321`) $h_p=0.9\text{ nm}$ | 1.80 | 0.12 | half-space | 0.70 | 0.08686 | 0.09779 | 8.059× | 7.158× | yes |
 | Li (`2009.04321`) $h_p=1.2\text{ nm}$ | 1.59 | 0.12 | half-space | 0.59 | 0.08686 | 0.09779 | 6.793× | 6.033× | yes |
-| Li (`2009.04321`) $h_p=1.2\text{ nm}$ NPoM | 1.59 | 0.12 | MIM gap | 0.47 | 0.04343 | 0.09779 | 10.82× | 4.806× | yes |
-| Li (`2009.04321`) hybrid $h=55\text{ nm}$ | 1.53 | 0.12 | MIM gap | 0.78 | 0.04343 | 0.09779 | 17.96× | 7.976× | yes |
-| Li (`2009.04321`) hybrid $h=80\text{ nm}$ | 1.53 | 0.12 | MIM gap | 1.40 | 0.04343 | 0.09779 | 32.24× | 14.32× | yes |
-| He (`2605.22780`) picopatch $r=1.2\text{ nm}$ | 1.50 | 0.10 | MIM gap | 1.80 | 0.02513 | 0.06971 | 71.62× | 25.82× | yes |
-| He (`2605.22780`) picopatch $r=1.65\text{ nm}$ | 1.38 | 0.10 | MIM gap | 3.50 | 0.02513 | 0.06971 | 139.3× | 50.20× | yes |
+| Li (`2009.04321`) $h_p=1.2\text{ nm}$ NPoM | 1.59 | 0.12 | MIM gap | 0.47 | 0.03613 | 0.09779 | 13.01× | 4.806× | yes |
+| Li (`2009.04321`) hybrid $h=55\text{ nm}$ | 1.53 | 0.12 | MIM gap | 0.78 | 0.03613 | 0.09779 | 21.59× | 7.976× | yes |
+| Li (`2009.04321`) hybrid $h=80\text{ nm}$ | 1.53 | 0.12 | MIM gap | 1.40 | 0.03613 | 0.09779 | 38.75× | 14.32× | yes |
+| He (`2605.22780`) picopatch $r=1.2\text{ nm}$ | 1.50 | 0.10 | MIM gap | 1.80 | 0.02091 | 0.06971 | 86.09× | 25.82× | yes |
+| He (`2605.22780`) picopatch $r=1.65\text{ nm}$ | 1.38 | 0.10 | MIM gap | 3.50 | 0.02091 | 0.06971 | 167.4× | 50.20× | yes |
 
 **10/11** published modes (every single quantum/QNM simulation) satisfy both $V_{\mathrm{sr}}$ and $V_{\mathrm{HDM}}(\ell_{\mathrm{TF}})$; **only** the classical point-dipole hemisphere estimate fails both.
 
@@ -182,32 +184,15 @@ Compiled cleanly with `g++ -O2 -std=c++17 -Wall -Wextra` (zero warnings, zero ex
 
 ---
 
-## 6. Verbatim-Audited Primary-Source Errata Ledger (`E1`–`E14`, `14/14` Verified)
+## 6. Separate Note — Manual Literature-Reading Errata (`E1`–`E14`)
 
-Validated programmatically in `src/validate_errata.py` (`data/errata_ledger.json`; short locator excerpts only, no copyrighted source redistribution):
-
-| ID | Severity | Primary Source & Locator | Defect Summary | Verification |
-|---|---|---|---|---|
-| **E1** | major | `arXiv:2503.00519v2` `Fernandez-Dominguez.tex` L87 | Inverted $\delta_{\mathrm{mL}} \simeq \omega_p/(\sqrt{\varepsilon_\infty}\beta)$ (units $\text{m}^{-1}$) | Exact `0.08282 nm` vs pub `1.207e+10 m^-1` |
-| **E2** | major | `arXiv:1901.03988` `main.tex` L453 | Noble/simple metal spill-out signs swapped vs L397 | Contradicts L397 (`-0.5` to `-0.4 nm` Au) |
-| **E3** | major | `arXiv:2503.00519v2` `Khurgin.tex` L66 | $k_0 = \omega/v_F \sim 0.34\text{ nm}^{-1}$ off by $2\pi$ | Exact `2.1429 nm^-1` vs $k_0/(2\pi)=0.3410\text{ nm}^{-1}$ |
-| **E4** | major | `arXiv:2209.08668` `Main_text.tex` L500–501 | Spurious outer `^{-1}` and unmatched `)` on $\mathrm{Asym}(e^{i\theta}\mathbb{U})$ | SymPy diff $=0$ without `^{-1}` (`+` sign exact) |
-| **E5** | major | `arXiv:2105.06328` `text-main-v9.tex` L339, Fig. 2(b,g,h) | Negative $\Im d_\perp$ for Au violates standalone surface passivity | At 2.40 eV margin `-0.1209 nm` (DL) / `-0.1129 nm` (fig. $\varepsilon$) |
-| E6 | moderate | `arXiv:2503.00519v2` `Khurgin.tex` L82, L85, L89 | Planar SPP $\gamma_{\mathrm{LD}} = \frac{3}{4}\alpha v_F$ off by factor 2 | SymPy from Eq. (7) gives $\frac{3}{8}\alpha v_F$ (sphere exact) |
-| E7 | moderate | Baumberg `Nano Lett. 22, 5859` p. 2, Eq. (4) | Missing `3` on $(\mathbf{p}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}}$ and $\tilde{\alpha}_z$ factor | On-axis `3*1-1=2` vs `1-1=0` (PDF visual check) |
-| E8 | moderate | Baumberg `Nano Lett. 22, 5859` p. 3 | $\widetilde{V}\simeq\pi a^3 < 0.01\text{ nm}^3$ (factor of 3) | At $a=0.15\text{ nm}$: $\pi a^3/3=0.00353 < 0.01 < \pi a^3=0.01060$ |
-| E9 | minor | `arXiv:2503.00519v2` `Christensen.tex` L162 | Spill-out parenthetical writes $\Re d_\perp < 0$ | Contradicts L142 (`Re d_eff > 0`) |
-| E10 | minor | `arXiv:2503.00519v2` `Christensen.tex` L47 | Writes $\llbracket\mathbf{D}_\perp\rrbracket$ instead of $\llbracket\mathbf{D}_\parallel\rrbracket$ | Mismatch with Eq. (2) L43 |
-| E11 | minor | `arXiv:2503.00519v2` `Christensen.tex` L63 | Writes $r_p/r_p$ instead of $r_p/r_s$ | $r_p/r_p \equiv 1$ |
-| E12 | minor | `arXiv:2503.00519v2` `Christensen.tex` L102 | Stray capital `I` instead of imaginary unit `i` | Compare `2105.06328` L109 |
-| E13 | minor | `arXiv:2503.00519v2` `Mortensen.tex` L20 | Convolution writes $\mathscr{F}(t,\mathbf{r}')$ vs $\mathscr{F}(t',\mathbf{r}')$ | Integration variable mismatch with $dt'$ |
-| E14 | minor | `arXiv:2009.04321` L331; `2503.00519v2` `Fernandez-Dominguez.tex` L90 | $\delta_p$ vs $\delta_L$; $\omega_p=8.81\text{ eV}$ missing $\hbar$ | Verified verbatim |
+Separate from the certified mode-volume bounds in Sections 1–5, [`errata_notes.md`](errata_notes.md) records 14 errata notes (`E1`–`E14`, 5 major: `E1`–`E5`) from the author's **manual reading** of the primary sources (`data/errata_ledger.json`). No source quotes are programmatically compared against third-party files (`source_quotes_programmatically_verified = 0`, `source_text_checked_by_script = false`); `src/validate_errata.py` checks only ledger schema consistency and executes 7 standalone algebraic/arithmetic calculations (`E1`, `E3`–`E8`). Entries `E7` and `E8` are plain-text transcriptions of printed PDF equations.
 
 ---
 
 ## 7. Honest Scope and Remaining Open Problem
 
-This submission is strictly a **partial result**. We prove exact variational, cutoff, passivity, sum-rule, bandwidth-averaged, and $V_{\mathrm{eff}}$-vs-$V_{\mathrm{Raman}}^{(4)}$ theorems within macroscopic nonlocal electrodynamics (hard-wall HDM, Feibelman $d$-parameters, and local-conservation/passivity bounds), benchmark them against published QNM/QHDM/picopatch values, and audit 14 primary-source errata. We **do not** perform atomistic first-principles TDDFT simulations of gold/silver picocavities including $d$-band screening, crystallographic facets, molecular coordination bonds, or coupled electron-tunneling QED. Accordingly, PC-000405 remains open.
+This submission is strictly a **partial result**. We prove exact variational, cutoff, passivity, sum-rule, bandwidth-averaged, and $V_{\mathrm{eff}}$-vs-$V_{\mathrm{Raman}}^{(4)}$ theorems within macroscopic nonlocal electrodynamics (hard-wall HDM, Feibelman $d$-parameters, and local-conservation/passivity bounds), and benchmark them against published QNM/QHDM/picopatch values. Separate manual literature-reading notes on 14 primary-source errata appear in [`errata_notes.md`](errata_notes.md). We **do not** perform atomistic first-principles TDDFT simulations of gold/silver picocavities including $d$-band screening, crystallographic facets, molecular coordination bonds, or coupled electron-tunneling QED. Accordingly, PC-000405 remains open.
 
 ---
 

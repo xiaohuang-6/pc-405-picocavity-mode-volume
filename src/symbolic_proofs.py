@@ -604,6 +604,8 @@ def theorem_3_em_bounds() -> dict:
     # rho_0^E = w^2/(2 pi^2), rho_0^{1-pol} = w^2/(6 pi^2).
     pref_avg_hs = sp.simplify((1 / (sp.pi * k)) * (3 * I_avg_hs / (4 * sp.pi) ** 2) / (k**2 / (2 * sp.pi**2)))
     pref_z_hs = sp.simplify((1 / (sp.pi * k)) * (Iz_hs / (4 * sp.pi) ** 2) / (k**2 / (6 * sp.pi**2)))
+    # Single-frequency passivity constant C = 3/8 is a volume integral over the two half-spaces,
+    # hence strictly additive and unaffected by multiple reflections between the planes.
     pref_z_mim = sp.simplify(2 * pref_z_hs)
     pref_z_sph = sp.simplify((1 / (sp.pi * k)) * (I_sph / (4 * sp.pi) ** 2) / (k**2 / (6 * sp.pi**2)))
     assert sp.simplify(pref_avg_hs - 1 / (8 * k**3 * d**3)) == 0
@@ -618,9 +620,21 @@ def theorem_3_em_bounds() -> dict:
     area_mode = sp.simplify(rho_1pol * FP_peak * sp.pi * w0 / (2 * Q))
     assert sp.simplify(area_mode - 1 / (2 * V)) == 0
 
-    # Electrostatic sum-rule constants alpha_LDOS for single z-dipole:
-    alpha_z_hs = 1 / (32 * sp.pi * d**3)
-    alpha_z_mim = 1 / (16 * sp.pi * d**3)
+    # Electrostatic sum-rule constants alpha_LDOS for single z-dipole (1805.02140 Eq. hpimage):
+    # Single half-space at z = +d: image +p at z = 2d gives alpha_z^hs = (3 - 1)/(8*pi*(2d)^3).
+    alpha_z_hs = sp.Rational(3 - 1, 8) / (sp.pi * (2 * d) ** 3)
+    assert sp.simplify(alpha_z_hs - 1 / (32 * sp.pi * d**3)) == 0
+    # Symmetric MIM gap (two PEC planes at z = +/- d, gap 2d): multiple images at z = +/- 2*n*d
+    # (n = 1, 2, ...) all carry +p z_hat, giving static response zeta(3)/(8*pi*eps0*d^3) and
+    # alpha_z^MIM = sum_{n=1}^inf 2 * (3 - 1) / (8*pi*(2*n*d)^3) = zeta(3)/(16*pi*d^3).
+    n_img = sp.symbols("n_img", positive=True, integer=True)
+    alpha_z_mim = sp.summation(2 * (3 - 1) / (8 * sp.pi * (2 * n_img * d) ** 3), (n_img, 1, sp.oo))
+    assert sp.simplify(alpha_z_mim - sp.zeta(3) / (16 * sp.pi * d**3)) == 0
+    assert sp.simplify(alpha_z_mim / (2 * alpha_z_hs) - sp.zeta(3)) == 0
+    V_sr_hs = sp.simplify(1 / (2 * alpha_z_hs))
+    V_sr_mim = sp.simplify(1 / (2 * alpha_z_mim))
+    assert sp.simplify(V_sr_hs - 16 * sp.pi * d**3) == 0
+    assert sp.simplify(V_sr_mim - 8 * sp.pi * d**3 / sp.zeta(3)) == 0
     alpha_z_sph = 1 / (8 * sp.pi * d**3)
     # Check classical Drude void exact saturation of BOTH sum rule and single-frequency passivity bound!
     # At eps_m = -1/2, wp^2/w0^2 = 3/2, chi = -3/2, Im(eps) = (3/2)*(gam/w0), Q = w0/gam:
@@ -652,8 +666,10 @@ def theorem_3_em_bounds() -> dict:
         "shim_pref_z_mim_gap": str(pref_z_mim),
         "shim_pref_z_spherical_void": str(pref_z_sph),
         "single_mode_area": str(area_mode),
-        "sum_rule_V_min_halfspace": str(sp.simplify(1 / (2 * alpha_z_hs))),
-        "sum_rule_V_min_mim_gap": str(sp.simplify(1 / (2 * alpha_z_mim))),
+        "sum_rule_V_min_halfspace": str(V_sr_hs),
+        "sum_rule_alpha_z_mim_gap": str(alpha_z_mim),
+        "sum_rule_mim_image_factor": "zeta(3)",
+        "sum_rule_V_min_mim_gap": str(V_sr_mim),
         "sum_rule_V_min_spherical_void": str(V_min_sr_sph),
         "drude_void_fom_over_Q": str(sp.simplify(fom_void / Q_void)),
         "drude_void_passivity_V_min": str(V_min_pass_sph),
@@ -801,6 +817,7 @@ def main() -> None:
     print("SYMBOLIC_PROOFS=PASS out=data/symbolic_results.json")
     print(f"  THEOREM1_VOID_A_CRIT_L1={payload['theorem_1']['void_multipole_dispersion']['l=1']['a_crit_over_lTF_einf1']}")
     print(f"  THEOREM2_MIE_ALPHA_L=3/3")
+    print(f"  THEOREM3_SUM_RULE_MIM={payload['theorem_3']['sum_rule_V_min_mim_gap']}")
     print(f"  THEOREM3_DRUDE_VOID_SATURATION={payload['theorem_3']['drude_void_exact_saturation']}")
     print(f"  THEOREM4_L1_VEFF_OVER_VR4={payload['theorem_4']['multipole_table'][0]['ratio_V_eff_over_V_R4']}")
 

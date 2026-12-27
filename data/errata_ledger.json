@@ -1,158 +1,200 @@
 {
   "errata": [
     {
-      "check_result": "exact=0.08282 nm vs published_formula=1.207e+10 m^-1",
+      "check_result": "standalone calculation: exact=0.08282 nm vs published_formula=1.207e+10 m^-1",
       "corrected": "\\delta_{\\mathrm{mL}}\\sim\\frac{1}{|k_{\\mathrm{mL}}|}\\simeq\\frac{\\sqrt{\\varepsilon_{\\infty}}\\beta}{\\omega_{p}}",
       "defect": "Expression is inverted: omega_p/(sqrt(eps_inf)*beta) equals |k_mL| (units m^-1), not 1/|k_mL| (units m).",
+      "excerpt": "\\delta_{\\mathrm{mL}}\\sim\\frac{1}{k_{\\mathrm{mL}}}\\simeq\\frac{\\omega_{p}}{\\sqrt{\\varepsilon_{\\infty}}\\beta}",
       "id": "E1",
       "locator": "Contributions/Fernandez-Dominguez/Fernandez-Dominguez.tex L87 (eq:Fernandez-Dominguez-Eq6)",
+      "math_check_executed": true,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "major",
       "source": "arXiv:2503.00519v2 (Optical Materials Express 15, 1544, 2025)",
-      "verbatim_quote": "\\delta_{\\mathrm{mL}}\\sim\\frac{1}{k_{\\mathrm{mL}}}\\simeq\\frac{\\omega_{p}}{\\sqrt{\\varepsilon_{\\infty}}\\beta}",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "self-contradiction vs L397 (-0.5..-0.4 nm for Au-AlOx)",
+      "check_result": "manual reading: self-contradiction vs L397 (-0.5..-0.4 nm for Au-AlOx)",
       "corrected": "Noble metals (Au, Ag) spill inwards (Re d_perp < 0); simple metals (Al, Na) spill outwards (Re d_perp > 0).",
       "defect": "Both signs and spill-in/spill-out assignments are swapped; noble metals (Au) spill in (Re d_perp < 0, L397 reports -0.5 to -0.4 nm) while simple metals (Al, Na) spill out (Re d_perp > 0).",
+      "excerpt": "While noble metals are known to spill outwards ($\\Re\\dperp>0$), simple metals, \\eg Al, spill inwards ($\\Re\\dperp<0$)",
       "id": "E2",
       "locator": "main.tex L453 (contradicts main.tex L397 and arXiv:2503.00519v2 Christensen.tex L166-167)",
+      "math_check_executed": false,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "major",
       "source": "arXiv:1901.03988 (Nature 576, 248-252, 2019)",
-      "verbatim_quote": "While noble metals are known to spill outwards ($\\Re\\dperp>0$), simple metals, \\eg Al, spill inwards ($\\Re\\dperp<0$)",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "k0=2.1429 nm^-1, k0/(2pi)=0.3410 nm^-1 (ratio=6.2832)",
+      "check_result": "standalone calculation: k0=2.1429 nm^-1, k0/(2pi)=0.3410 nm^-1 (ratio=6.2832)",
       "corrected": "k_0 = \\omega/v_F \\approx 2.14\\,\\mathrm{nm}^{-1}",
       "defect": "Spurious factor of 1/(2*pi): k_0 = omega/v_F = 2.14 nm^-1, whereas 0.341 nm^-1 equals k_0/(2*pi) = f/v_F.",
+      "excerpt": "($\\omega\\sim 3\\times 10^{15}\\,\\mathrm{s}^{-1}$) in Au or Ag ($v_F\\sim 1.4\\times 10^6\\,\\mathrm{m/s}$) the value of LD offset wavevector $k_0\\sim 0.34\\,\\mathrm{nm}^{-1}$",
       "id": "E3",
       "locator": "Contributions/Khurgin/Khurgin.tex L66",
+      "math_check_executed": true,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "major",
       "source": "arXiv:2503.00519v2 (Optical Materials Express 15, 1544, 2025)",
-      "verbatim_quote": "(\\omega\\sim 3\\times 10^{15}\\,\\mathrm{s}^{-1}) in Au or Ag (v_F\\sim 1.4\\times 10^6\\,\\mathrm{m/s}) the value of LD offset wavevector k_0\\sim 0.34\\,\\mathrm{nm}^{-1}",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "SymPy verified Asym identity without outer ^-1 (diff=0)",
+      "check_result": "standalone SymPy check: Asym identity holds without outer ^-1 (diff=0)",
       "corrected": "\\mathrm{Asym}(e^{i\\theta}\\mathbb{U}) = \\Im(e^{i\\theta}/\\chi^*)\\mathbb{I} + \\mathrm{Asym}(e^{-i\\theta}\\mathbb{G})",
-      "defect": "Spurious outer exponent -1 (and unmatched ')') on the identity for Asym(e^{i theta} U); the inverse belongs only on Asym(e^{i theta} U)^{-1} in Eq. (theta_dual) and Eq. (Born). The sign of +Asym(e^{-i theta} G) is verified exact.",
+      "defect": "Spurious outer exponent -1 (and unmatched ')') on the identity for Asym(e^{i theta} U); the inverse belongs only on Asym(e^{i theta} U)^{-1} in Eq. (theta_dual) and Eq. (Born). The sign of +Asym(e^{-i theta} G) checks out algebraically.",
+      "excerpt": "\\Asym(e^{i\\theta}\\U)=\\left[\\Im{e^{i\\theta}/\\chi^*} + \\Asym(e^{-i\\theta}\\G))\\right]^{-1}",
       "id": "E4",
       "locator": "Main_text.tex L500-501",
+      "math_check_executed": true,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "major",
       "source": "arXiv:2209.08668 (Nanophotonics 12, 549-557, 2023)",
-      "verbatim_quote": "\\Asym(e^{i\\theta}\\U)=\\left[\\Im{e^{i\\theta}/\\chi^*} + \\Asym(e^{-i\\theta}\\G))\\right]^{-1}",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "At 2.40 eV, d=-0.08-0.09i nm gives Im(d*[[eps^-1]])=-0.11287 nm < 0 (min passive Im d=0.01430 nm)",
+      "check_result": "standalone calculation: at 2.40 eV, d=-0.08-0.09i nm gives Im(d*[[eps^-1]])=-0.11287 nm < 0 (min passive Im d=0.01430 nm)",
       "corrected": "Standalone passive surface response requires Im(d_perp) >= -Re(d_perp) * Im([[eps^-1]]) / Re([[eps^-1]]) > 0 for Au (Re d_perp < 0).",
       "defect": "Negative Im(d_perp) in the e^{-iwt} convention violates the standalone surface-passivity condition Im(omega d_perp [[eps^-1]]) >= 0 (Chen et al. 2024; arXiv:2503.00519v2 Christensen.tex L204) whenever Re(d_perp) <= 0 and Im(eps_m) > 0, explaining the spurious damping reduction of QSR relative to LRA in Fig. 2(g,h).",
+      "excerpt": "The positive $\\mathrm{Im}\\{d_\\perp\\}$ of Na causes more damping in the QNMs, yet the negative $\\mathrm{Im}\\{d_\\perp\\}$ of Au seems to mitigate some dissipation.",
       "id": "E5",
       "locator": "text-main-v9.tex L339 and FigMainSet2.pdf panels (b, g, h)",
+      "math_check_executed": true,
+      "quote_kind": "prose_excerpt",
+      "review_basis": "manual_reading",
       "severity": "major",
       "source": "arXiv:2105.06328 (Phys. Rev. B 105, 125419, 2022)",
-      "verbatim_quote": "The positive \\mathrm{Im}\\{d_\\perp\\} of Na causes more damping in the QNMs, yet the negative \\mathrm{Im}\\{d_\\perp\\} of Au seems to mitigate some dissipation.",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "SymPy from Eq. (7) gives 3*alpha_dec*vF/8 vs published (3/4)*alpha_dec*vF",
+      "check_result": "standalone SymPy check from Eq. (7): 3*alpha_dec*vF/8 vs published (3/4)*alpha_dec*vF",
       "corrected": "\\gamma_{\\mathrm{LD}} = \\frac{3}{8}\\alpha v_F \\quad\\text{(if }E\\propto e^{\\alpha z}\\text{, or state }E\\propto e^{\\alpha z/2}\\text{)}",
       "defect": "Factor-of-2 discrepancy with Eq. (7) (L82+L85): for a quasistatic SPP |E|^2 = 2|E_perp|^2 exp(2*alpha*z), d_eff^-1 = |E_perp|^2 / (|E_perp|^2/alpha) = alpha, yielding gamma_LD = (3/8)*alpha*v_F (whereas the sphere result (3/4)*v_F/a is exact for diameter a).",
+      "excerpt": "For plasmon polaritons propagating along the metal-dielectric interface, the result $\\gamma_\\mathrm{LD}= \\frac{3}{4}\\alpha v_F$",
       "id": "E6",
       "locator": "Contributions/Khurgin/Khurgin.tex L82, L85, L89",
+      "math_check_executed": true,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "moderate",
       "source": "arXiv:2503.00519v2 (Optical Materials Express 15, 1544, 2025)",
-      "verbatim_quote": "For plasmon polaritons propagating along the metal-dielectric interface, the result \\gamma_\\mathrm{LD}= \\frac{3}{4}\\alpha v_F",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "on-axis (3*1-1)=2 vs published (1-1)=0",
+      "check_result": "standalone arithmetic check: on-axis (3*1-1)=2 vs transcribed formula (1-1)=0",
       "corrected": "E_pico(r) = E_nano + [3(p.r_hat)r_hat - p]/(4 pi eps_0 r^3)",
-      "defect": "Missing factor of 3 in front of (p.r_hat)r_hat (and Eq. 4 likewise misses 3 on cos(theta)(sin theta, cos theta)^T and omits alpha_z scaling on -(0,1)^T), making the dipole field vanish on axis (theta=0) instead of yielding 2p/(4 pi eps_0 r^3).",
+      "defect": "Plain-text transcription of printed inline PDF formula. Missing factor of 3 in front of (p.r_hat)r_hat (and Eq. 4 likewise misses 3 on cos(theta)(sin theta, cos theta)^T and omits alpha_z scaling on -(0,1)^T), making the dipole field vanish on axis (theta=0) instead of yielding 2p/(4 pi eps_0 r^3).",
+      "excerpt": "E_pico(r_hat) = E_nano + [(p.r_hat)r_hat - p]/(4 pi eps_0 r^3)",
       "id": "E7",
-      "locator": "p. 2, inline dipole formula and Eq. (4) (visually verified from PDF)",
+      "locator": "p. 2, inline dipole formula and Eq. (4) (PDF visual reading; plain-text transcription)",
+      "math_check_executed": true,
+      "quote_kind": "plain_text_equation_transcription",
+      "review_basis": "manual_reading",
       "severity": "moderate",
       "source": "Baumberg, Nano Lett. 22, 5859-5865 (2022), doi:10.1021/acs.nanolett.2c01695",
-      "verbatim_quote": "E_pico(r_hat) = E_nano + [(p.r_hat)r_hat - p]/(4 pi eps_0 r^3)",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "a=0.15 nm: pi*a^3/3=0.00353 nm^3 (<0.01), pi*a^3=0.01060 nm^3 (>0.01)",
+      "check_result": "standalone calculation: a=0.15 nm: pi*a^3/3=0.00353 nm^3 (<0.01), pi*a^3=0.01060 nm^3 (>0.01)",
       "corrected": "\\widetilde{V}_{\\mathrm{out}} = \\frac{\\pi}{3}a^3 \\approx 0.00353\\,\\mathrm{nm}^3;\\quad V_{\\mathrm{eff,Drude\\,hemi}} = \\frac{\\pi}{2}a^3 \\approx 0.00530\\,\\mathrm{nm}^3",
-      "defect": "Factor-of-3 discrepancy: integrating the exterior dipolar excess |E_dip|^2 / |E_tip|^2 over the upper hemisphere r > a gives (pi/3) a^3 = 0.00353 nm^3 < 0.01 nm^3 at a = 0.15 nm, whereas pi a^3 = 0.01060 nm^3 > 0.01 nm^3 (the canonical dispersive Drude hemisphere mode volume including the metal interior is (pi/2) a^3 = 0.00530 nm^3, doubled to pi a^3 only upon anticrossing hybridization).",
+      "defect": "Plain-text transcription of printed PDF text. Factor-of-3 discrepancy: integrating the exterior dipolar excess |E_dip|^2 / |E_tip|^2 over the upper hemisphere r > a gives (pi/3) a^3 = 0.00353 nm^3 < 0.01 nm^3 at a = 0.15 nm, whereas pi a^3 = 0.01060 nm^3 > 0.01 nm^3 (the canonical dispersive Drude hemisphere mode volume including the metal interior is (pi/2) a^3 = 0.00530 nm^3, doubled to pi a^3 only upon anticrossing hybridization).",
+      "excerpt": "which gives V_tilde ~= pi a^3 < 0.01 nm^3",
       "id": "E8",
-      "locator": "p. 3, left column (visually verified from PDF)",
+      "locator": "p. 3, left column (PDF visual reading; plain-text transcription)",
+      "math_check_executed": true,
+      "quote_kind": "plain_text_equation_transcription",
+      "review_basis": "manual_reading",
       "severity": "moderate",
       "source": "Baumberg, Nano Lett. 22, 5859-5865 (2022), doi:10.1021/acs.nanolett.2c01695",
-      "verbatim_quote": "which gives V_tilde ~ pi a^3 < 0.01 nm^3",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "contradicts L142 ('spill-out, Re d_eff > 0') in same section",
+      "check_result": "manual reading: contradicts L142 ('spill-out, Re d_eff > 0') in same section",
       "corrected": "($\\Re d_\\perp > 0$)",
       "defect": "Sign typo in second parenthetical: spill-out corresponds to Re d_perp > 0, not Re d_perp < 0.",
+      "excerpt": "while Au spills in at typical surface plasmon frequencies ($\\Re d_\\perp < 0$), it spills out above the plasma frequency ($\\Re d_\\perp < 0$).",
       "id": "E9",
       "locator": "Contributions/Christensen/Christensen.tex L162",
+      "math_check_executed": false,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "minor",
       "source": "arXiv:2503.00519v2 (Optical Materials Express 15, 1544, 2025)",
-      "verbatim_quote": "while Au spills in at typical surface plasmon frequencies ($\\Re d_\\perp < 0$), it spills out above the plasma frequency ($\\Re d_\\perp < 0$).",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "mismatch with Eq. (2) L43",
+      "check_result": "manual reading: mismatch with Eq. (2) L43",
       "corrected": "$\\llbracket \\mathbf{D}_\\parallel \\rrbracket$",
       "defect": "Subscript typo: Eq. (2) (L43) shows surface polarization is sourced by [[D_parallel]], not [[D_perp]] (which vanishes in classical electrodynamics).",
+      "excerpt": "sourced by the interface-\\emph{discontinuities} $\\llbracket E_\\perp\\rrbracket$ and $\\llbracket \\mathbf{D}_\\perp\\rrbracket$.",
       "id": "E10",
       "locator": "Contributions/Christensen/Christensen.tex L47 (cf. Eq. 2 L43)",
+      "math_check_executed": false,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "minor",
       "source": "arXiv:2503.00519v2 (Optical Materials Express 15, 1544, 2025)",
-      "verbatim_quote": "sourced by the interface-\\emph{discontinuities} $\\llbracket E_\\perp\\rrbracket$ and $\\llbracket \\mathbf{D}_\\perp\\rrbracket$.",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "r_p/r_p == 1 identically",
+      "check_result": "manual reading: r_p/r_p == 1 identically",
       "corrected": "$r_p / r_s = e^{i\\Delta}\\tan\\Psi$",
       "defect": "Typo: r_p/r_p identically equals 1; ellipsometric ratio is r_p/r_s.",
+      "excerpt": "complex reflection ratio $r_{\\textit{p}}/r_{\\textit{p}} = e^{i\\Delta}\\tan \\Psi$ between {\\textit{p}}- and {\\textit{s}}-polarized light",
       "id": "E11",
       "locator": "Contributions/Christensen/Christensen.tex L63 (Fig. 1 caption)",
+      "math_check_executed": false,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "minor",
       "source": "arXiv:2503.00519v2 (Optical Materials Express 15, 1544, 2025)",
-      "verbatim_quote": "complex reflection ratio $r_{\\textit{p}}/r_{\\textit{p}} = e^{i\\Delta}\\tan \\Psi$ between {\\textit{p}}- and {\\textit{s}}-polarized light",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "imaginary unit typo",
+      "check_result": "manual reading: imaginary unit typo",
       "corrected": "\\llbracket \\mathbf{H}_\\parallel \\rrbracket = i \\omega d_\\parallel \\llbracket \\mathbf{D}_\\parallel \\rrbracket\\times \\hat{\\mathbf{n}}",
       "defect": "Typographic error: capital 'I' instead of imaginary unit 'i' (compare arXiv:2105.06328 L109).",
+      "excerpt": "\\llbracket \\mathbf{H}_\\parallel \\rrbracket = I \\omega d_\\parallel \\llbracket \\mathbf{D}_\\parallel \\rrbracket\\times \\hat{\\mathbf{n}}",
       "id": "E12",
       "locator": "Contributions/Christensen/Christensen.tex L102 (eq:Christensen-Eq3)",
+      "math_check_executed": false,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "minor",
       "source": "arXiv:2503.00519v2 (Optical Materials Express 15, 1544, 2025)",
-      "verbatim_quote": "\\llbracket \\mathbf{H}_\\parallel \\rrbracket = I \\omega d_\\parallel \\llbracket \\mathbf{D}_\\parallel \\rrbracket\\times \\hat{\\mathbf{n}}",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "convolution argument mismatch with dt'",
+      "check_result": "manual reading: convolution argument mismatch with dt'",
       "corrected": "\\mathscr{F}(t',\\boldsymbol{r}')",
       "defect": "Integration variable typo: temporal convolution requires F(t', r'), not F(t, r').",
+      "excerpt": "\\mathscr{Z}(t,\\boldsymbol{r})= \\int_{-\\infty}^t dt'\\,\\int d\\boldsymbol{r}'\\, \\chi(t-t'; \\boldsymbol{r},\\boldsymbol{r}') \\mathscr{F}(t,\\boldsymbol{r}')",
       "id": "E13",
       "locator": "Contributions/Mortensen/Mortensen.tex L20 (eq:Mortensen:Eq1)",
+      "math_check_executed": false,
+      "quote_kind": "tex_excerpt",
+      "review_basis": "manual_reading",
       "severity": "minor",
       "source": "arXiv:2503.00519v2 (Optical Materials Express 15, 1544, 2025)",
-      "verbatim_quote": "\\mathscr{Z}(t,\\boldsymbol{r})= \\int_{-\\infty}^t dt'\\,\\int d\\boldsymbol{r}'\\, \\chi(t-t'; \\boldsymbol{r},\\boldsymbol{r}') \\mathscr{F}(t,\\boldsymbol{r}')",
-      "verified": true
+      "source_text_checked_by_script": false
     },
     {
-      "check_result": "symbol/unit consistency verified verbatim",
+      "check_result": "manual reading: two separate symbol/unit inconsistencies",
       "corrected": "\\delta_{\\mathrm{L}} = 3.74\\times 10^{14}\\,\\mathrm{rad/s};\\quad \\hbar\\omega_p = 8.81\\,\\mathrm{eV}",
-      "defect": "Symbol typos: arXiv:2009.04321 L331 labels the Lorentzian damping parameter delta_L (Eq. L325) as delta_p; arXiv:2503.00519v2 Fernandez-Dominguez.tex L90 writes omega_p = 8.81 eV without hbar (contrasting hbar gamma = 0.075 eV immediately beside it).",
+      "defect": "Symbol typos (two separate excerpts): arXiv:2009.04321 L331 labels the Lorentzian damping parameter delta_L (Eq. L325) as delta_p; arXiv:2503.00519v2 Fernandez-Dominguez.tex L90 writes omega_p = 8.81 eV without hbar (contrasting hbar gamma = 0.075 eV immediately beside it).",
+      "excerpt": "[2009.04321 L331] $\\delta_\\mathrm{p}=3.74{\\times}10^{14}$ rad/s  |  [2503.00519v2 L90] $\\omega_p = 8.81$\\,eV",
       "id": "E14",
       "locator": "QHDM_QNM_text_V5.tex L325/L331; Fernandez-Dominguez.tex L90",
+      "math_check_executed": false,
+      "quote_kind": "combined_tex_excerpts",
+      "review_basis": "manual_reading",
       "severity": "minor",
       "source": "arXiv:2009.04321 (Phys. Rev. Lett. 126, 257401, 2021) & arXiv:2503.00519v2 L90",
-      "verbatim_quote": "\\delta_\\mathrm{p}=3.74{\\times}10^{14} rad/s ... \\omega_p = 8.81\\,eV",
-      "verified": true
+      "source_text_checked_by_script": false
     }
   ],
   "major_errata": [
@@ -162,7 +204,10 @@
     "E4",
     "E5"
   ],
+  "manual_reading_entries": 14,
+  "math_checked_count": 7,
+  "note": "Author's manual literature-reading notes, separated from the certified bounds (see errata_notes.md). This script checks only ledger schema consistency and executes 7 standalone algebraic/numerical calculations; it does NOT compare excerpts against third-party source files.",
   "problem": "PC-000405",
-  "total_errata": 14,
-  "verified_count": 14
+  "source_quotes_programmatically_verified": 0,
+  "total_errata": 14
 }

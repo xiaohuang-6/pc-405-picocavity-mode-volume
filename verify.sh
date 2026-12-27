@@ -14,7 +14,7 @@ trap 'rm -f "$TMP_BIN" "$TMP_SOL"' EXIT
 # 1. Exact SymPy proofs
 python3 -B src/symbolic_proofs.py
 
-# 2. 80-digit outward-rounded Arb certifications
+# 2. 110-dps outward-rounded Arb certifications
 python3 -B src/arb_certify.py
 
 # 3. Compile and double-replay zero-dependency ISO C++17 solver
@@ -24,10 +24,10 @@ g++ -O2 -std=c++17 -Wall -Wextra -o "$TMP_BIN" src/hdm_sphere_solver.cpp -lm
 cmp -s data/solver_results.json "$TMP_SOL"
 echo "CPP_REPLAY_BYTE_IDENTICAL=OK"
 
-# 4. Programmatic primary-source errata ledger validation
+# 4. Errata-notes schema check & 7 standalone math checks (no source-quote matching)
 python3 -B src/validate_errata.py
 
-# 5. Tamper tests (16/16) — run only when manifest.json exists
+# 5. Tamper tests (18/18) — run only when manifest.json exists
 if [[ -f manifest.json ]]; then
   python3 -B src/tamper_test.py
 fi

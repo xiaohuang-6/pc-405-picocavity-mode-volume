@@ -32,6 +32,7 @@ ctx.dps = 110
 # Exact CODATA 2018 / SI-2019 constants (exact hbar in J*s and e in C -> exact hbar in eV*s):
 H_EV_S = arb("4.135667696e-15")
 PI = arb.pi()
+ZETA3 = arb(3).zeta()
 HBAR_EV_S = H_EV_S / (2 * PI)
 C_NM_S = arb("299792458") * arb("1e9")
 
@@ -437,8 +438,12 @@ def certify_em_sumrule_and_passivity_bounds() -> dict:
             FP_max_mim = (arb(3) / arb(8)) * fom_ld / (k0 * d) ** 3
             FP_max_sph = fom_ld / (k0 * d) ** 3
             # Sum-rule Q-independent bounds (from 1/(2 V) <= alpha_z):
+            # Half-space (z-dipole at d): V >= 16*pi*d^3.
+            # Symmetric MIM gap (two PEC planes at +/- d, gap 2d): multiple images at +/- 2*n*d
+            # give static response zeta(3)/(8*pi*eps0*d^3), alpha_z = zeta(3)/(16*pi*d^3),
+            # and V >= 8*pi*d^3/zeta(3). (Single-frequency C = 3/8 above is additive and unchanged.)
             V_sr_hs = 16 * PI * d**3
-            V_sr_mim = 8 * PI * d**3
+            V_sr_mim = 8 * PI * d**3 / ZETA3
             V_sr_sph = 4 * PI * d**3
             # Unconditional Lorentzian-windowed bound at Delta_w = gam_tot = w/(2 Q_ld):
             #   F_P / 2 <= C/(k0 d)^3 * (f(w+i*dw)*e^{-2 d dw/c} + 2*dw/|w+i*dw|)
@@ -501,7 +506,8 @@ def certify_em_sumrule_and_passivity_bounds() -> dict:
         d = arb(d_s)
         Vp = arb(V_pub_s)
         v_sr_hs = 16 * PI * d**3
-        v_sr_mim = 8 * PI * d**3
+        # Multiple-image MIM midgap bound: 8*pi*d^3 / zeta(3).
+        v_sr_mim = 8 * PI * d**3 / ZETA3
         v_sr_sph = 4 * PI * d**3
         v_hdm = 4 * PI * (d**3 + 3 * ltf_au * (d**2 + d * ltf_au))
         applicable_sr = v_sr_mim if geom == "mim_gap" else v_sr_hs
@@ -523,6 +529,8 @@ def certify_em_sumrule_and_passivity_bounds() -> dict:
         )
 
     return {
+        "zeta_3": arb_str(ZETA3, 35),
+        "V_sr_mim_formula": "8*pi*d^3/zeta(3)",
         "bounds_table": bounds_table,
         "published_benchmarks": bench_rows,
     }

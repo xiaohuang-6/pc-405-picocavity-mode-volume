@@ -102,8 +102,10 @@
     "shim_pref_z_spherical_void": "1/(d**3*k**3)",
     "single_mode_area": "1/(2*V)",
     "sum_rule_V_min_halfspace": "16*pi*d**3",
-    "sum_rule_V_min_mim_gap": "8*pi*d**3",
+    "sum_rule_V_min_mim_gap": "8*pi*d**3/zeta(3)",
     "sum_rule_V_min_spherical_void": "4*pi*d**3",
+    "sum_rule_alpha_z_mim_gap": "zeta(3)/(16*pi*d**3)",
+    "sum_rule_mim_image_factor": "zeta(3)",
     "theorem": "Theorem 3: Electromagnetic passivity, sum-rule, and bandwidth-averaged V_eff bounds"
   },
   "theorem_4": {
